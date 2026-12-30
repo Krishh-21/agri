@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कृषि आय अनुकूलन प्रणाली | Agricultural Income Optimization System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-enhanced.css">
+    <link rel="stylesheet" href="styles-premium.css">
+    <link rel="stylesheet" href="styles-language.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4CAF50">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="icon">🌾</span>
+                <span>AgriOptimize</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link active" data-i18n="home">Home</a>
+                <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+                <a href="crop-recommendation.html" class="nav-link" data-i18n="cropRecommendation">Crop Recommendation</a>
+                <a href="yield-predictor.html" class="nav-link">📊 Yield Predictor</a>
+                <a href="price-forecast.html" class="nav-link">💰 Price Forecast</a>
+                <a href="fields.html" class="nav-link" data-i18n="myFields">My Fields</a>
+                <a href="disease-detection.html" class="nav-link">🔬 Disease Detection</a>
+                <a href="history.html" class="nav-link">📜 History</a>
+                <a href="expenses.html" class="nav-link">💸 Expenses</a>
+                <a href="calendar.html" class="nav-link">📅 Calendar</a>
+                <a href="weather.html" class="nav-link">🌤️ Weather</a>
+                <a href="forum.html" class="nav-link">💬 Forum</a>
+                <a href="notifications.html" class="nav-link">🔔 Notifications</a>
+                <a href="knowledge.html" class="nav-link">📚 Knowledge</a>
+                <a href="export.html" class="nav-link">💾 Export</a>
+                <a href="admin.html" class="nav-link" style="color: var(--accent-color);">👥 Admin</a>
+                <a href="login.html" class="nav-link" id="loginLink" data-i18n="login">Login</a>
+                <span class="nav-link" id="userGreeting" style="display: none; color: var(--primary-color); font-weight: 600;"></span>
+                <a href="#" class="nav-link" id="logoutLink" style="display: none;" data-i18n="logout">Logout</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>कृषि आय अनुकूलन प्रणाली</h1>
+                <p class="hero-subtitle">AI-powered crop recommendations and income optimization for Indian farmers | भारतीय किसानों के लिए AI-संचालित फसल सुझाव</p>
+                <div class="hero-buttons" id="heroButtons">
+                    <a href="crop-recommendation.html" class="btn btn-primary">🌱 Get Crop Recommendation</a>
+                    <a href="yield-predictor.html" class="btn btn-secondary">📊 Predict Yield</a>
+                    <a href="price-forecast.html" class="btn btn-secondary">💰 Price Forecast</a>
+                    <a href="login.html" class="btn btn-secondary" id="heroLoginBtn">👤 Login to Continue</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Key Features</h2>
+            <div class="features-grid">
+                <a href="dashboard.html" class="feature-card clickable-feature">
+                    <div class="feature-icon">📊</div>
+                    <h3>Dashboard & Analytics</h3>
+                    <p>Comprehensive overview of your farming operations with charts, statistics, and insights</p>
+                    <div class="feature-link">View Dashboard →</div>
+                </a>
+                <a href="crop-recommendation.html" class="feature-card clickable-feature">
+                    <div class="feature-icon">🤖</div>
+                    <h3 data-i18n="feature1Title">AI Crop Recommendation</h3>
+                    <p data-i18n="feature1Desc">Get intelligent crop recommendations based on soil conditions, weather data, and field analysis</p>
+                    <div class="feature-link">Get Recommendations →</div>
+                </a>
+                <a href="yield-predictor.html" class="feature-card clickable-feature">
+                    <div class="feature-icon">📈</div>
+                    <h3>Yield Prediction</h3>
+                    <p>Predict crop yields and expected income before planting using AI models</p>
+                    <div class="feature-link">Predict Yield →</div>
+                </a>
+                <a href="price-forecast.html" class="feature-card clickable-feature">
+                    <div class="feature-icon">💰</div>
+                    <h3>Price Forecasting</h3>
+                    <p>Forecast crop prices for better planning and optimal selling decisions</p>
+                    <div class="feature-link">View Forecasts →</div>
+                </a>
+                <a href="fields.html" class="feature-card clickable-feature">
+                    <div class="feature-icon">🌾</div>
+                    <h3 data-i18n="feature3Title">Field Management</h3>
+                    <p data-i18n="feature3Desc">Track and manage multiple fields with detailed soil and weather data</p>
+                    <div class="feature-link">Manage Fields →</div>
+                </a>
+                <a href="disease-detection.html" class="feature-card clickable-feature">
+                    <div class="feature-icon">🔬</div>
+                    <h3>Image-Based Disease Detection</h3>
+                    <p>Upload crop images to detect diseases using AI and get instant treatment recommendations</p>
+                    <div class="feature-link">Detect Diseases →</div>
+                </a>
+                <a href="history.html" class="feature-card clickable-feature">
+                    <div class="feature-icon">📜</div>
+                    <h3>Crop History</h3>
+                    <p>Track your crop planting and harvest history with predicted vs actual yield comparisons</p>
+                    <div class="feature-link">View History →</div>
+                </a>
+                <a href="expenses.html" class="feature-card clickable-feature">
+                    <div class="feature-icon">💸</div>
+                    <h3>Expense Tracking</h3>
+                    <p>Monitor and categorize all farming expenses by field, crop, and category</p>
+                    <div class="feature-link">Track Expenses →</div>
+                </a>
+                <a href="calendar.html" class="feature-card clickable-feature">
+                    <div class="feature-icon">📅</div>
+                    <h3>Crop Calendar</h3>
+                    <p>Plan and schedule farming tasks, planting dates, and harvest timelines</p>
+                    <div class="feature-link">View Calendar →</div>
+                </a>
+                <a href="weather.html" class="feature-card clickable-feature">
+                    <div class="feature-icon">🌤️</div>
+                    <h3>Weather Forecast</h3>
+                    <p>Real-time weather data, 7-day forecasts, and weather alerts for your location</p>
+                    <div class="feature-link">Check Weather →</div>
+                </a>
+                <a href="forum.html" class="feature-card clickable-feature">
+                    <div class="feature-icon">💬</div>
+                    <h3>Community Forum</h3>
+                    <p>Connect with other farmers, share experiences, and get advice from the community</p>
+                    <div class="feature-link">Join Forum →</div>
+                </a>
+                <a href="knowledge.html" class="feature-card clickable-feature">
+                    <div class="feature-icon">📚</div>
+                    <h3>Knowledge Base</h3>
+                    <p>Access farming guides, best practices, and expert articles on crop management</p>
+                    <div class="feature-link">Browse Articles →</div>
+                </a>
+                <a href="notifications.html" class="feature-card clickable-feature">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Notifications</h3>
+                    <p>Stay updated with important alerts, reminders, and farming activity notifications</p>
+                    <div class="feature-link">View Notifications →</div>
+                </a>
+                <a href="export.html" class="feature-card clickable-feature">
+                    <div class="feature-icon">💾</div>
+                    <h3>Data Export/Import</h3>
+                    <p>Export your farming data for backup or import from previous records</p>
+                    <div class="feature-link">Export Data →</div>
+                </a>
+            </div>
+            <div class="features-cta" id="featuresCTA" style="text-align: center; margin-top: 3rem;">
+                <p style="font-size: 1.1rem; color: var(--text-light); margin-bottom: 1.5rem;">
+                    All features require login. Create an account to get started!
+                </p>
+                <a href="login.html" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2.5rem;">
+                    👤 Login / Register to Access Features
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalCrops">22+</div>
+                    <div class="stat-label">Crop Types</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="accuracy">85%</div>
+                    <div class="stat-label">Prediction Accuracy</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="siteVisits">0</div>
+                    <div class="stat-label">Site Visits</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Agricultural Income Optimization System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui-enhancements.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+

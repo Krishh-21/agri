@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>मेरे खेत | My Fields - AgriOptimize</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-enhanced.css">
+    <link rel="stylesheet" href="styles-premium.css">
+    <link rel="stylesheet" href="styles-page-specific.css">
+</head>
+<body class="fields-page">
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="icon">🌾</span>
+                <span>AgriOptimize</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="crop-recommendation.html" class="nav-link">Crop Recommendation</a>
+                <a href="yield-predictor.html" class="nav-link">📊 Yield Predictor</a>
+                <a href="price-forecast.html" class="nav-link">💰 Price Forecast</a>
+                <a href="fields.html" class="nav-link active">My Fields</a>
+                <a href="login.html" class="nav-link" id="loginLink">Login</a>
+                <a href="#" class="nav-link" id="logoutLink" style="display: none;">Logout</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>🌾 मेरे खेत | My Fields</h1>
+                <p>Manage your fields and get recommendations | अपने खेतों का प्रबंधन करें और सुझाव प्राप्त करें</p>
+                <button class="btn btn-primary" id="addFieldBtn">+ Add New Field</button>
+            </div>
+
+            <!-- Add Field Form (Modal) -->
+            <div id="fieldModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Add New Field</h2>
+                    <form id="fieldForm" class="form">
+                        <div class="form-group">
+                            <label for="fieldName">Field Name</label>
+                            <input type="text" id="fieldName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fieldArea">Area (acres)</label>
+                            <input type="number" id="fieldArea" min="0" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fieldNitrogen">Nitrogen</label>
+                            <input type="number" id="fieldNitrogen" min="0" max="150">
+                        </div>
+                        <div class="form-group">
+                            <label for="fieldPhosphorus">Phosphorus</label>
+                            <input type="number" id="fieldPhosphorus" min="0" max="150">
+                        </div>
+                        <div class="form-group">
+                            <label for="fieldPotassium">Potassium</label>
+                            <input type="number" id="fieldPotassium" min="0" max="200">
+                        </div>
+                        <div class="form-group">
+                            <label for="fieldTemperature">Temperature (°C)</label>
+                            <input type="number" id="fieldTemperature" min="-10" max="50" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="fieldHumidity">Humidity (%)</label>
+                            <input type="number" id="fieldHumidity" min="0" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="fieldPh">pH</label>
+                            <input type="number" id="fieldPh" min="0" max="14" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="fieldRainfall">Rainfall (mm)</label>
+                            <input type="number" id="fieldRainfall" min="0" max="500">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Save Field</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Fields List -->
+            <div id="fieldsList" class="fields-grid">
+                <!-- Fields will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Agricultural Income Optimization System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui-enhancements.js"></script>
+    <script src="js/fields.js"></script>
+</body>
+</html>
+

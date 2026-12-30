@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Forum - AgriOptimize</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-enhanced.css">
+    <link rel="stylesheet" href="styles-premium.css">
+    <link rel="stylesheet" href="styles-page-specific.css">
+</head>
+<body class="forum-page">
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="icon">🌾</span>
+                <span>AgriOptimize</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="forum.html" class="nav-link active">💬 Forum</a>
+                <span class="nav-link" id="userGreeting" style="display: none;"></span>
+                <a href="#" class="nav-link" id="logoutLink" style="display: none;">Logout</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>💬 Farmer Community Forum</h1>
+                <p>Connect with other farmers, share experiences, and get advice</p>
+                <button class="btn btn-primary" id="newPostBtn">+ New Post</button>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-bar">
+                <select id="forumCategoryFilter" class="form-control">
+                    <option value="">All Categories</option>
+                    <option value="crop">Crop</option>
+                    <option value="pest">Pest & Disease</option>
+                    <option value="general">General</option>
+                </select>
+                <input type="text" id="forumCropFilter" class="form-control" placeholder="Filter by crop">
+                <button class="btn btn-secondary" onclick="loadForumPosts()">Filter</button>
+            </div>
+
+            <!-- Posts List -->
+            <div id="postsList" class="forum-posts">
+                <!-- Posts will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- New Post Modal -->
+    <div id="postModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closePostModal()">&times;</span>
+            <h2>Create New Post</h2>
+            <form id="postForm" class="form">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="postTitle" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Content</label>
+                    <textarea id="postContent" class="form-control" rows="6" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="postCategory" class="form-control">
+                            <option value="">Select Category</option>
+                            <option value="crop">Crop</option>
+                            <option value="pest">Pest & Disease</option>
+                            <option value="general">General</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Crop Name (Optional)</label>
+                        <input type="text" id="postCropName" class="form-control">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Region (Optional)</label>
+                    <input type="text" id="postRegion" class="form-control" placeholder="e.g., Maharashtra">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Post</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Post Detail Modal -->
+    <div id="postDetailModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close" onclick="closePostDetailModal()">&times;</span>
+            <div id="postDetail">
+                <!-- Post detail will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Agricultural Income Optimization System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/forum.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - User List</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-enhanced.css">
+    <link rel="stylesheet" href="styles-premium.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="icon">🌾</span>
+                <span>AgriOptimize - Admin</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">← Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>👥 Registered Users</h1>
+                <p>List of all users registered in the system</p>
+                <button class="btn btn-primary" onclick="loadUsers()">🔄 Refresh List</button>
+            </div>
+
+            <div class="card">
+                <div id="userCount" style="margin-bottom: 1.5rem; padding: 1rem; background: var(--bg-color); border-radius: var(--border-radius-sm);">
+                    <strong>Loading user count...</strong>
+                </div>
+                
+                <div id="usersList">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading users...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem; background: #fff3cd; border-left: 4px solid #ffc107;">
+                <h3>⚠️ Important Security Note</h3>
+                <p><strong>Passwords are hashed and cannot be retrieved.</strong></p>
+                <p>This is a security feature. Passwords are one-way encrypted using bcrypt. 
+                Even administrators cannot see user passwords. This is the correct and secure way to handle passwords.</p>
+                <p>If a user forgets their password, they need to use a password reset feature (to be implemented).</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Agricultural Income Optimization System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui-enhancements.js"></script>
+    <script>
+        async function loadUsers() {
+            const usersList = document.getElementById('usersList');
+            const userCount = document.getElementById('userCount');
+            
+            try {
+                usersList.innerHTML = '<div class="loading"><div class="spinner"></div><p>Loading users...</p></div>';
+                
+                // Load user count
+                const countData = await api.request('/api/v1/admin/users/count');
+                userCount.innerHTML = `<strong>Total Registered Users: ${countData.total_users}</strong>`;
+                
+                // Load users
+                const users = await api.request('/api/v1/admin/users');
+                
+                if (users.length === 0) {
+                    usersList.innerHTML = '<p style="text-align: center; padding: 2rem; color: var(--text-light);">No users registered yet.</p>';
+                    return;
+                }
+                
+                usersList.innerHTML = `
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: var(--bg-color); border-bottom: 2px solid var(--border-color);">
+                                <th style="padding: 1rem; text-align: left;">ID</th>
+                                <th style="padding: 1rem; text-align: left;">Username</th>
+                                <th style="padding: 1rem; text-align: left;">Email</th>
+                                <th style="padding: 1rem; text-align: left;">Full Name</th>
+                                <th style="padding: 1rem; text-align: left;">Status</th>
+                                <th style="padding: 1rem; text-align: left;">Registered</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${users.map(user => `
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 1rem;">${user.id}</td>
+                                    <td style="padding: 1rem; font-weight: 600;">${user.username}</td>
+                                    <td style="padding: 1rem;">${user.email}</td>
+                                    <td style="padding: 1rem;">${user.full_name || 'N/A'}</td>
+                                    <td style="padding: 1rem;">
+                                        <span style="padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem; background: ${user.is_active ? '#e8f5e9' : '#ffebee'}; color: ${user.is_active ? '#2e7d32' : '#c62828'};">
+                                            ${user.is_active ? '✓ Active' : '✕ Inactive'}
+                                        </span>
+                                    </td>
+                                    <td style="padding: 1rem; color: var(--text-light); font-size: 0.9rem;">
+                                        ${user.created_at ? new Date(user.created_at).toLocaleDateString('en-IN') : 'N/A'}
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+                
+                if (typeof showToast === 'function') {
+                    showToast(`Loaded ${users.length} users`, 'success');
+                }
+            } catch (error) {
+                usersList.innerHTML = `
+                    <div class="error-message">
+                        <span style="color: var(--error-color);">✕</span> Error loading users: ${error.message}
+                    </div>
+                `;
+                if (typeof showToast === 'function') {
+                    showToast('Failed to load users', 'error');
+                }
+            }
+        }
+        
+        // Load users on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUsers();
+        });
+    </script>
+</body>
+</html>
+

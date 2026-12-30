@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>मूल्य पूर्वानुमान | Price Forecast - AgriOptimize</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-enhanced.css">
+    <link rel="stylesheet" href="styles-premium.css">
+    <link rel="stylesheet" href="styles-language.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="icon">🌾</span>
+                <span>AgriOptimize</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link" data-i18n="home">Home</a>
+                <a href="crop-recommendation.html" class="nav-link" data-i18n="cropRecommendation">Crop Recommendation</a>
+                <a href="yield-predictor.html" class="nav-link">📊 Yield Predictor</a>
+                <a href="price-forecast.html" class="nav-link active">💰 Price Forecast</a>
+                <a href="fields.html" class="nav-link" data-i18n="myFields">My Fields</a>
+                <a href="admin.html" class="nav-link" style="color: var(--accent-color);">👥 Admin</a>
+                <a href="login.html" class="nav-link" id="loginLink" data-i18n="login">Login</a>
+                <span class="nav-link" id="userGreeting" style="display: none; color: var(--primary-color); font-weight: 600;"></span>
+                <a href="#" class="nav-link" id="logoutLink" style="display: none;" data-i18n="logout">Logout</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>💰 मूल्य पूर्वानुमान | Price Forecast</h1>
+                <p>Forecast crop prices for better planning and selling decisions | बेहतर योजना और बिक्री निर्णयों के लिए फसल मूल्यों का पूर्वानुमान</p>
+            </div>
+
+            <div class="content-grid">
+                <!-- Input Form -->
+                <div class="card">
+                    <h2>Forecast Parameters</h2>
+                    <div style="background: #e3f2fd; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; border-left: 4px solid var(--info-color);">
+                        <strong>ℹ️ Real Data:</strong> Prices are calculated using real MSP (Minimum Support Price) data from the Government of India and market trends. No made-up values are used.
+                    </div>
+                    <form id="forecastForm" class="form">
+                        <div class="form-group">
+                            <label for="cropName">Crop Name / फसल का नाम *</label>
+                            <select id="cropName" name="cropName" required>
+                                <option value="">Select a crop...</option>
+                                <option value="rice">Rice (चावल)</option>
+                                <option value="wheat">Wheat (गेहूं)</option>
+                                <option value="maize">Maize (मक्का)</option>
+                                <option value="cotton">Cotton (कपास)</option>
+                                <option value="chickpea">Chickpea (चना)</option>
+                                <option value="sugarcane">Sugarcane (गन्ना)</option>
+                                <option value="potato">Potato (आलू)</option>
+                                <option value="tomato">Tomato (टमाटर)</option>
+                                <option value="groundnut">Groundnut (मूंगफली)</option>
+                                <option value="soybean">Soybean (सोयाबीन)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="forecastMonths">Forecast Period (months) / पूर्वानुमान अवधि *</label>
+                            <input type="number" id="forecastMonths" name="forecastMonths" min="1" max="12" value="6" required>
+                            <small>How many months ahead to forecast (1-12 months)</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="currentSeason">Current Season / वर्तमान मौसम</label>
+                            <select id="currentSeason" name="currentSeason">
+                                <option value="">Auto-detect (Recommended)</option>
+                                <option value="Kharif">Kharif (Monsoon)</option>
+                                <option value="Rabi">Rabi (Winter)</option>
+                                <option value="Zaid">Zaid (Summer)</option>
+                            </select>
+                            <small>Prices are calculated using real market data and historical trends</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            📈 Forecast Prices
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results -->
+                <div class="card" id="resultsCard" style="display: none;">
+                    <h2>Price Forecast Results</h2>
+                    <div id="resultsContent">
+                        <!-- Results will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Agricultural Income Optimization System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui-enhancements.js"></script>
+    <script src="js/price-forecast.js"></script>
+</body>
+</html>
+

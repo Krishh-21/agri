@@ -1,0 +1,30 @@
+# ML and Deep Learning Dependencies for Disease Detection
+# Install with: pip install -r requirements_ml.txt
+
+# Core ML Framework
+tensorflow>=2.13.0
+# Alternative: tensorflow-gpu>=2.13.0  # For GPU support
+
+# Image Processing
+Pillow>=10.0.0
+opencv-python>=4.8.0
+
+# Scientific Computing
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Data Processing
+pandas>=2.0.0
+
+# Optional: PyTorch (alternative to TensorFlow)
+# torch>=2.0.0
+# torchvision>=0.15.0
+
+# Model Evaluation
+scikit-learn>=1.3.0
+
+# Visualization (for training analysis)
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+

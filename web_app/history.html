@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop History - AgriOptimize</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-enhanced.css">
+    <link rel="stylesheet" href="styles-premium.css">
+    <link rel="stylesheet" href="styles-page-specific.css">
+</head>
+<body class="history-page">
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="icon">🌾</span>
+                <span>AgriOptimize</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="fields.html" class="nav-link">My Fields</a>
+                <a href="history.html" class="nav-link active">📜 History</a>
+                <a href="expenses.html" class="nav-link">Expenses</a>
+                <a href="calendar.html" class="nav-link">Calendar</a>
+                <span class="nav-link" id="userGreeting" style="display: none;"></span>
+                <a href="#" class="nav-link" id="logoutLink" style="display: none;">Logout</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>📜 Crop History</h1>
+                <p>Track your crop planting and harvest history</p>
+                <button class="btn btn-primary" id="addHistoryBtn">+ Add History Record</button>
+            </div>
+
+            <!-- Summary Stats -->
+            <div class="stats-grid" id="summaryStats" style="margin-bottom: 2rem;">
+                <!-- Summary will be loaded here -->
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-bar">
+                <select id="fieldFilter" class="form-control">
+                    <option value="">All Fields</option>
+                </select>
+                <select id="yearFilter" class="form-control">
+                    <option value="">All Years</option>
+                </select>
+                <button class="btn btn-secondary" onclick="applyFilters()">Apply Filters</button>
+            </div>
+
+            <!-- History List -->
+            <div id="historyList" class="history-list">
+                <!-- History records will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Add History Modal -->
+    <div id="historyModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeHistoryModal()">&times;</span>
+            <h2>Add Crop History</h2>
+            <form id="historyForm" class="form">
+                <div class="form-group">
+                    <label>Field</label>
+                    <select id="historyFieldId" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Crop Name</label>
+                    <input type="text" id="historyCropName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Planting Date</label>
+                    <input type="date" id="historyPlantingDate" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Harvest Date</label>
+                    <input type="date" id="historyHarvestDate" class="form-control">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Predicted Yield (kg/acre)</label>
+                        <input type="number" id="historyPredictedYield" class="form-control" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label>Actual Yield (kg/acre)</label>
+                        <input type="number" id="historyActualYield" class="form-control" step="0.1">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Predicted Income (₹)</label>
+                        <input type="number" id="historyPredictedIncome" class="form-control" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Actual Income (₹)</label>
+                        <input type="number" id="historyActualIncome" class="form-control" step="0.01">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Season</label>
+                    <select id="historySeason" class="form-control">
+                        <option value="">Select Season</option>
+                        <option value="Kharif">Kharif</option>
+                        <option value="Rabi">Rabi</option>
+                        <option value="Zaid">Zaid</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Year</label>
+                    <input type="number" id="historyYear" class="form-control" min="2020" max="2030">
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="historyNotes" class="form-control" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save History</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Agricultural Income Optimization System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/history.js"></script>
+</body>
+</html>
+

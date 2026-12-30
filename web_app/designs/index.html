@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriMind AI — Decision Support for Smallholder Farmers</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- GRAIN OVERLAY -->
+  <div class="grain"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="13" stroke="var(--gold)" stroke-width="1.5"/>
+            <path d="M14 6 Q18 10 14 14 Q10 10 14 6Z" fill="var(--gold)" opacity="0.9"/>
+            <path d="M14 14 Q18 18 14 22 Q10 18 14 14Z" fill="var(--gold)" opacity="0.6"/>
+            <line x1="14" y1="6" x2="14" y2="22" stroke="var(--gold)" stroke-width="1"/>
+          </svg>
+        </span>
+        <span class="logo-text">AgriMind<span class="logo-ai">AI</span></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#modules">Modules</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#technology">Technology</a></li>
+      </ul>
+      <a href="../login.html" class="btn-login">
+        <span>Login</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#modules">Modules</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#technology">Technology</a></li>
+      </ul>
+      <a href="../login.html" class="btn-login mobile-login">Login &rarr;</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="badge-dot"></span>
+        AI-Driven Agricultural Decision Support System
+      </div>
+      <h1 class="hero-title reveal">
+        Turning<br/>
+        <em>Farm Wisdom</em><br/>
+        into <span class="title-highlight">Income Certainty</span>
+      </h1>
+      <p class="hero-sub reveal">
+        An integrated AI platform combining crop intelligence, yield prediction, price forecasting, and risk optimisation — built for India's 86 million smallholder farming families.
+      </p>
+      <div class="hero-actions reveal">
+        <a href="../login.html" class="btn-primary">
+          Access the Platform
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3.5 9h11M10 5l4.5 4-4.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <a href="#about" class="btn-ghost">Learn More</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat-item">
+          <span class="stat-num">~23%</span>
+          <span class="stat-lbl">Mean Income Improvement</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">3,750</span>
+          <span class="stat-lbl">Farm-Season Observations</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">94.1%</span>
+          <span class="stat-lbl">Crop Recommendation Accuracy</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-card-stack">
+        <div class="visual-card card-back">
+          <div class="card-mini-bar">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="card-mini-lines">
+            <div class="ml-line" style="width:80%"></div>
+            <div class="ml-line" style="width:60%"></div>
+            <div class="ml-line" style="width:90%"></div>
+          </div>
+        </div>
+        <div class="visual-card card-mid">
+          <div class="card-icon">🌾</div>
+          <div class="card-label">Yield Forecast</div>
+          <div class="card-value">+27.1% accuracy</div>
+          <div class="card-sparkline">
+            <svg viewBox="0 0 120 40" preserveAspectRatio="none">
+              <polyline points="0,35 20,28 40,30 60,18 80,22 100,10 120,5" fill="none" stroke="var(--gold)" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="visual-card card-front">
+          <div class="card-top-row">
+            <span class="card-chip">LIVE</span>
+            <span class="card-tag">Risk Score</span>
+          </div>
+          <div class="ars-ring">
+            <svg viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6"/>
+              <circle cx="40" cy="40" r="32" fill="none" stroke="var(--gold)" stroke-width="6"
+                stroke-dasharray="140 201" stroke-dashoffset="50" stroke-linecap="round"/>
+              <text x="40" y="43" text-anchor="middle" fill="white" font-size="14" font-weight="600">LOW</text>
+            </svg>
+          </div>
+          <div class="card-modules-row">
+            <span>Crop ✓</span>
+            <span>Yield ✓</span>
+            <span>Price ✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="section-tag reveal">The Challenge</div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <h2 class="section-title">Every cropping season<br/><em>is a high-stakes wager</em></h2>
+          <p>For millions of smallholder farming families across India, income depends on three uncertain outcomes: whether the weather holds, the harvest yields what was hoped for, and the market offers a fair price when it comes time to sell.</p>
+          <p>When any one of these fails, the consequences cascade — debt, distress sales, and in the worst cases, the loss of the farm itself. With 86.2% of all operational holdings classified as marginal or small, this vulnerability is structural, not accidental.</p>
+          <p><strong>AgriMind AI exists to close that information gap.</strong> By integrating predictive analytics, satellite intelligence, and multi-objective optimisation into a single, accessible platform, it shifts the odds in farmers' favour.</p>
+        </div>
+        <div class="about-cards reveal">
+          <div class="about-pill">
+            <div class="pill-icon">📡</div>
+            <div class="pill-body">
+              <strong>Satellite-Powered</strong>
+              <span>Sentinel-2 &amp; MODIS imagery processed via Google Earth Engine</span>
+            </div>
+          </div>
+          <div class="about-pill">
+            <div class="pill-icon">🗣️</div>
+            <div class="pill-body">
+              <strong>Voice-Enabled</strong>
+              <span>Multilingual interface in Marathi, Hindi &amp; English</span>
+            </div>
+          </div>
+          <div class="about-pill">
+            <div class="pill-icon">📊</div>
+            <div class="pill-body">
+              <strong>Market-Aware</strong>
+              <span>5.5M+ daily price records across 3,000 AGMARKNET markets</span>
+            </div>
+          </div>
+          <div class="about-pill">
+            <div class="pill-icon">🛡️</div>
+            <div class="pill-body">
+              <strong>Risk-Calibrated</strong>
+              <span>NSGA-II multi-objective optimisation for personalised strategies</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES -->
+  <section class="modules section" id="modules">
+    <div class="container">
+      <div class="section-tag reveal">Core Intelligence</div>
+      <h2 class="section-title centered reveal">Four Engines, One Platform</h2>
+      <p class="section-sub reveal">Each module addresses a critical dimension of farm decision-making. Together, they form a coherent advisory that no single tool can replicate.</p>
+      <div class="modules-grid">
+
+        <div class="module-card reveal" data-num="01">
+          <div class="module-icon">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <rect x="3" y="3" width="30" height="30" rx="6" stroke="var(--gold)" stroke-width="1.5"/>
+              <path d="M10 26 L18 10 L26 26" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 22 L24 22" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="module-num">01</div>
+          <h3>Crop Recommendation Engine</h3>
+          <p>A hybrid stacking-and-deep-learning architecture that ranks crop options using soil parameters, climate variables, satellite-derived market signals, and collaborative filtering from similar farm profiles — with SHAP-based explanations in regional languages.</p>
+          <ul class="module-features">
+            <li>Multi-class classification across 12 crop varieties</li>
+            <li>97.3% top-3 recommendation accuracy</li>
+            <li>Plain-language SHAP explanations</li>
+            <li>Transfer learning from FAO &amp; USDA datasets</li>
+          </ul>
+          <div class="module-metric">
+            <span class="metric-val">0.941</span>
+            <span class="metric-lbl">Weighted F1-Score</span>
+          </div>
+        </div>
+
+        <div class="module-card reveal" data-num="02">
+          <div class="module-icon">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="14" stroke="var(--gold)" stroke-width="1.5"/>
+              <path d="M9 22 Q13 14 18 18 Q23 22 27 14" stroke="var(--gold)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <circle cx="18" cy="18" r="3" fill="var(--gold)" opacity="0.5"/>
+            </svg>
+          </div>
+          <div class="module-num">02</div>
+          <h3>Yield Prediction Engine</h3>
+          <p>Fuses Temporal Convolutional Networks processing Sentinel-2 NDVI time-series with LightGBM on 73 engineered tabular features. An attention-based phenological detector identifies critical growth stage boundaries, while conformal prediction delivers calibrated uncertainty intervals.</p>
+          <ul class="module-features">
+            <li>TCN + LightGBM hybrid fusion architecture</li>
+            <li>12-month NDVI satellite signatures per farm</li>
+            <li>Calibrated 90% prediction intervals</li>
+            <li>Growth stage status notifications</li>
+          </ul>
+          <div class="module-metric">
+            <span class="metric-val">R² 0.893</span>
+            <span class="metric-lbl">Prediction Accuracy</span>
+          </div>
+        </div>
+
+        <div class="module-card reveal" data-num="03">
+          <div class="module-icon">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <rect x="4" y="10" width="28" height="20" rx="4" stroke="var(--gold)" stroke-width="1.5"/>
+              <path d="M12 6 L24 6" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 20 L14 16 L20 19 L28 13" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="module-num">03</div>
+          <h3>Price Forecasting Engine</h3>
+          <p>Targets two time horizons: a Bidirectional LSTM for 1–4 week short-term signals and a Prophet-XGBoost ensemble for 1–6 month medium-term strategies. GARCH conditional variance modelling quantifies market risk. MinT hierarchical reconciliation ensures consistency from local market to state level.</p>
+          <ul class="module-features">
+            <li>15 years of AGMARKNET price training data</li>
+            <li>75.8% directional sell/store accuracy</li>
+            <li>Festival &amp; policy shock indicators</li>
+            <li>District-to-state forecast reconciliation</li>
+          </ul>
+          <div class="module-metric">
+            <span class="metric-val">6.51%</span>
+            <span class="metric-lbl">1-Month MAPE</span>
+          </div>
+        </div>
+
+        <div class="module-card reveal" data-num="04">
+          <div class="module-icon">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <path d="M18 4 L32 12 L32 24 L18 32 L4 24 L4 12 Z" stroke="var(--gold)" stroke-width="1.5"/>
+              <circle cx="18" cy="18" r="5" stroke="var(--gold)" stroke-width="1.5"/>
+              <line x1="18" y1="4" x2="18" y2="13" stroke="var(--gold)" stroke-width="1" opacity="0.6"/>
+              <line x1="18" y1="23" x2="18" y2="32" stroke="var(--gold)" stroke-width="1" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="module-num">04</div>
+          <h3>Risk Assessment &amp; Optimisation</h3>
+          <p>Aggregates weather, pest, market volatility, and financial risk into a composite Agricultural Risk Score (ARS). The NSGA-II multi-objective optimiser generates a Pareto frontier of farm-specific strategies, balancing expected income, risk reduction, and water efficiency — rendered as an interactive slider in the app UI.</p>
+          <ul class="module-features">
+            <li>Four-dimensional composite risk scoring</li>
+            <li>Delphi-validated AHP expert weights</li>
+            <li>10,000-draw Monte Carlo income simulation</li>
+            <li>Interactive risk-income trade-off slider</li>
+          </ul>
+          <div class="module-metric">
+            <span class="metric-val">ρ 0.742</span>
+            <span class="metric-lbl">ARS vs. Income Loss Correlation</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how section" id="how-it-works">
+    <div class="container">
+      <div class="section-tag reveal">The Process</div>
+      <h2 class="section-title centered reveal">From Raw Data to Farm Strategy</h2>
+      <div class="flow-steps">
+
+        <div class="flow-step reveal">
+          <div class="step-circle">
+            <span>01</span>
+          </div>
+          <div class="step-connector"></div>
+          <div class="step-body">
+            <h4>Farmer Registration</h4>
+            <p>GPS location, soil health card readings (pH, N, P, K), irrigation status, farm size, financial capital, and risk preference calibration captured through guided mobile onboarding.</p>
+          </div>
+        </div>
+
+        <div class="flow-step reveal">
+          <div class="step-circle">
+            <span>02</span>
+          </div>
+          <div class="step-connector"></div>
+          <div class="step-body">
+            <h4>Multi-Source Data Ingestion</h4>
+            <p>Six heterogeneous data streams are fused: IMD gridded weather, AGMARKNET prices, Sentinel-2 &amp; MODIS satellite imagery, ICAR pest databases, ISRIC SoilGrids, and farmer-submitted field observations.</p>
+          </div>
+        </div>
+
+        <div class="flow-step reveal">
+          <div class="step-circle">
+            <span>03</span>
+          </div>
+          <div class="step-connector"></div>
+          <div class="step-body">
+            <h4>AI Intelligence Layer</h4>
+            <p>The four predictive engines run in parallel — crop recommendation, yield prediction, price forecasting, and risk assessment — producing outputs linked into a coherent advisory pipeline.</p>
+          </div>
+        </div>
+
+        <div class="flow-step reveal">
+          <div class="step-circle">
+            <span>04</span>
+          </div>
+          <div class="step-connector"></div>
+          <div class="step-body">
+            <h4>NSGA-II Optimisation</h4>
+            <p>A multi-objective evolutionary algorithm searches feasible cropping calendars constrained by land, water, labour, and capital — balancing income, risk, and water use to generate a Pareto frontier of strategic options.</p>
+          </div>
+        </div>
+
+        <div class="flow-step reveal">
+          <div class="step-circle">
+            <span>05</span>
+          </div>
+          <div class="step-connector last"></div>
+          <div class="step-body">
+            <h4>Personalised Advisory Delivery</h4>
+            <p>Recommendations surface through a voice-enabled progressive web application in Marathi, Hindi, and English — complete with income probability histograms, crop health heatmaps, and a risk-income trade-off slider.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="impact section" id="impact">
+    <div class="container">
+      <div class="section-tag reveal">Validated Results</div>
+      <h2 class="section-title centered reveal">Real Performance on Real Farms</h2>
+      <p class="section-sub reveal">Validated on 3,750 farm-season observations across three agro-climatic zones in Maharashtra (2020–2023). All metrics measured on a strict temporal holdout — the 2022–23 season.</p>
+      <div class="impact-grid">
+        <div class="impact-card reveal">
+          <div class="impact-big">~23%</div>
+          <div class="impact-label">Mean Net Income Improvement</div>
+          <div class="impact-desc">Under risk-neutral optimisation, projected across marginal and small farm cohorts in Maharashtra</div>
+        </div>
+        <div class="impact-card reveal">
+          <div class="impact-big">97.3%</div>
+          <div class="impact-label">Top-3 Crop Accuracy</div>
+          <div class="impact-desc">The optimal crop choice appears within the system's top three suggestions in nearly all test cases</div>
+        </div>
+        <div class="impact-card reveal">
+          <div class="impact-big">−43%</div>
+          <div class="impact-label">Price Forecast Error Reduction</div>
+          <div class="impact-desc">The Bi-LSTM model cuts 1-month price MAPE from 11.47% to 6.51% versus the SARIMA baseline</div>
+        </div>
+        <div class="impact-card reveal">
+          <div class="impact-big">4.3/5</div>
+          <div class="impact-label">Farmer Perceived Usefulness</div>
+          <div class="impact-desc">Technology Acceptance Model evaluation with 64 farmers across literacy levels and holding sizes</div>
+        </div>
+        <div class="impact-card reveal">
+          <div class="impact-big">−27%</div>
+          <div class="impact-label">Yield Prediction Error (RMSE)</div>
+          <div class="impact-desc">TCN–LightGBM fusion reduces RMSE from 241.7 to 176.3 kg/ha versus tabular-only baseline</div>
+        </div>
+        <div class="impact-card reveal">
+          <div class="impact-big">75.8%</div>
+          <div class="impact-label">Market Directional Accuracy</div>
+          <div class="impact-desc">Correct sell-now vs. store decision guidance at 1-month horizon versus 50% random baseline</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY -->
+  <section class="tech section" id="technology">
+    <div class="container">
+      <div class="section-tag reveal">Technical Foundation</div>
+      <h2 class="section-title centered reveal">Built on Rigorous Science</h2>
+      <div class="tech-grid">
+        <div class="tech-col reveal">
+          <h4 class="tech-col-title">Data Sources</h4>
+          <ul class="tech-list">
+            <li><span class="tl-dot"></span>AGMARKNET — 5.5M+ daily price records, 3,000+ markets</li>
+            <li><span class="tl-dot"></span>IMD Gridded Weather (0.25° × 0.25° resolution)</li>
+            <li><span class="tl-dot"></span>Sentinel-2 Satellite Imagery (10m, 5-day revisit)</li>
+            <li><span class="tl-dot"></span>MODIS MOD13Q1 Vegetation Products (250m)</li>
+            <li><span class="tl-dot"></span>ISRIC SoilGrids &amp; Farmer Soil Health Cards</li>
+            <li><span class="tl-dot"></span>ICAR Crop &amp; Pest Incident Datasets</li>
+            <li><span class="tl-dot"></span>NSSO 77th Round Socio-Economic Survey</li>
+          </ul>
+        </div>
+        <div class="tech-col reveal">
+          <h4 class="tech-col-title">ML Architecture</h4>
+          <ul class="tech-list">
+            <li><span class="tl-dot"></span>XGBoost-over-Random-Forest Stacking Ensemble</li>
+            <li><span class="tl-dot"></span>Temporal Convolutional Network (TCN) for Phenology</li>
+            <li><span class="tl-dot"></span>LightGBM Regression with Conformal Prediction</li>
+            <li><span class="tl-dot"></span>Bidirectional LSTM for Short-Term Forecasting</li>
+            <li><span class="tl-dot"></span>Prophet-XGBoost Ensemble for Medium-Term</li>
+            <li><span class="tl-dot"></span>GARCH(1,1) Conditional Volatility Modelling</li>
+            <li><span class="tl-dot"></span>SVD Collaborative Filtering for Similar Farms</li>
+          </ul>
+        </div>
+        <div class="tech-col reveal">
+          <h4 class="tech-col-title">Optimisation &amp; Explainability</h4>
+          <ul class="tech-list">
+            <li><span class="tl-dot"></span>NSGA-II Multi-Objective Evolutionary Optimiser</li>
+            <li><span class="tl-dot"></span>Monte Carlo Income Simulation (10,000 draws)</li>
+            <li><span class="tl-dot"></span>SHAP-Based Natural Language Explanations</li>
+            <li><span class="tl-dot"></span>Analytic Hierarchy Process (AHP) Risk Weighting</li>
+            <li><span class="tl-dot"></span>MinT Hierarchical Forecast Reconciliation</li>
+            <li><span class="tl-dot"></span>Attention-Based Change-Point Detection</li>
+            <li><span class="tl-dot"></span>Federated Learning Pathway for Privacy</li>
+          </ul>
+        </div>
+        <div class="tech-col reveal">
+          <h4 class="tech-col-title">Platform &amp; Accessibility</h4>
+          <ul class="tech-list">
+            <li><span class="tl-dot"></span>Progressive Web Application (PWA)</li>
+            <li><span class="tl-dot"></span>Voice I/O in Marathi, Hindi &amp; English</li>
+            <li><span class="tl-dot"></span>REST API with PostGIS Spatial Database</li>
+            <li><span class="tl-dot"></span>Google Earth Engine Integration</li>
+            <li><span class="tl-dot"></span>Crop Health Satellite Heatmaps</li>
+            <li><span class="tl-dot"></span>Interactive Risk-Income Trade-Off Slider</li>
+            <li><span class="tl-dot"></span>Offline-Capable On-Device Inference (Roadmap)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAKEHOLDERS -->
+  <section class="stake section">
+    <div class="container">
+      <div class="section-tag reveal">Who It Serves</div>
+      <h2 class="section-title centered reveal">Designed for Every Node in the Value Chain</h2>
+      <div class="stake-grid">
+        <div class="stake-card reveal">
+          <div class="stake-icon">🌾</div>
+          <h4>Smallholder Farmers</h4>
+          <p>Personalised, risk-calibrated crop and marketing strategies delivered through a voice-enabled app — regardless of formal literacy level.</p>
+        </div>
+        <div class="stake-card reveal">
+          <div class="stake-icon">🏛️</div>
+          <h4>Government &amp; Policy</h4>
+          <p>District-level advisory integration via Krishi Vigyan Kendras, PM-KISAN registry, and eNAM — extending reach without requiring smartphone ownership.</p>
+        </div>
+        <div class="stake-card reveal">
+          <div class="stake-icon">🏦</div>
+          <h4>Financial Institutions</h4>
+          <p>Dynamic Agricultural Risk Scores that replace subjective branch assessments in credit underwriting and actuarially fair crop insurance pricing.</p>
+        </div>
+        <div class="stake-card reveal">
+          <div class="stake-icon">🔬</div>
+          <h4>Researchers &amp; Developers</h4>
+          <p>Open architecture for federated learning, reinforcement learning extensions, and integration with agronomic simulation models.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta section">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div class="cta-orb-1"></div>
+        <div class="cta-orb-2"></div>
+        <div class="cta-content">
+          <div class="section-tag">Get Started</div>
+          <h2>Ready to access<br/><em>AgriMind AI?</em></h2>
+          <p>Log in to your dashboard to access crop recommendations, yield forecasts, price signals, and personalised farm strategies — all in one place.</p>
+          <a href="../login.html" class="btn-primary large">
+            Login to the Platform
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <span class="logo-icon">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                <circle cx="14" cy="14" r="13" stroke="var(--gold)" stroke-width="1.5"/>
+                <path d="M14 6 Q18 10 14 14 Q10 10 14 6Z" fill="var(--gold)" opacity="0.9"/>
+                <path d="M14 14 Q18 18 14 22 Q10 18 14 14Z" fill="var(--gold)" opacity="0.6"/>
+                <line x1="14" y1="6" x2="14" y2="22" stroke="var(--gold)" stroke-width="1"/>
+              </svg>
+            </span>
+            <span class="logo-text">AgriMind<span class="logo-ai">AI</span></span>
+          </div>
+          <p class="footer-tagline">AI-Driven Decision Support for India's Smallholder Farmers</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h5>Platform</h5>
+            <ul>
+              <li><a href="#modules">Core Modules</a></li>
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="#technology">Technology</a></li>
+              <li><a href="../login.html">Login</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Research</h5>
+            <ul>
+              <li><a href="#impact">Validation Results</a></li>
+              <li><a href="#about">Background</a></li>
+              <li><a href="#">Methodology</a></li>
+              <li><a href="#">Publications</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Stakeholders</h5>
+            <ul>
+              <li><a href="#">For Farmers</a></li>
+              <li><a href="#">For Governments</a></li>
+              <li><a href="#">For Financiers</a></li>
+              <li><a href="#">For Researchers</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 AgriMind AI · All rights reserved</span>
+        <span>Built for India's 86 million smallholder farming families</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav aria-label="Other app pages" style="display:flex;gap:1.25rem;justify-content:center;flex-wrap:wrap;padding:1rem">
+    <a href="../index.html">3D Homepage</a>
+    <a href="dashboard.html">Dashboard Preview</a>
+    <a href="profile.html">Profile Preview</a>
+  </nav>
+  <script src="script.js"></script>
+</body>
+</html>

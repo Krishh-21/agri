@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AgriOptimize</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-enhanced.css">
+    <link rel="stylesheet" href="styles-premium.css">
+    <link rel="stylesheet" href="styles-page-specific.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-page">
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="icon">🌾</span>
+                <span>AgriOptimize</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link active">📊 Dashboard</a>
+                <a href="crop-recommendation.html" class="nav-link">Crop Recommendation</a>
+                <a href="yield-predictor.html" class="nav-link">Yield Predictor</a>
+                <a href="price-forecast.html" class="nav-link">Price Forecast</a>
+                <a href="fields.html" class="nav-link">My Fields</a>
+                <a href="history.html" class="nav-link">History</a>
+                <a href="expenses.html" class="nav-link">Expenses</a>
+                <a href="calendar.html" class="nav-link">Calendar</a>
+                <a href="weather.html" class="nav-link">Weather</a>
+                <a href="forum.html" class="nav-link">Forum</a>
+                <span class="nav-link" id="userGreeting" style="display: none; color: var(--primary-color); font-weight: 600;"></span>
+                <a href="#" class="nav-link" id="logoutLink" style="display: none;">Logout</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>📊 Dashboard</h1>
+                <p>Overview of your farming operations and analytics</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid" id="statsGrid" style="margin-bottom: 2rem;">
+                <!-- Stats will be loaded here -->
+            </div>
+
+            <!-- Charts Section -->
+            <div class="dashboard-charts">
+                <div class="chart-container">
+                    <div class="chart-card">
+                        <h3>Yield Trend</h3>
+                        <canvas id="yieldChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Expense Breakdown</h3>
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-card" style="grid-column: 1 / -1;">
+                        <h3>Income vs Expenses</h3>
+                        <canvas id="incomeExpenseChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activities -->
+            <div class="recent-activities">
+                <h2>Recent Activities</h2>
+                <div id="activitiesList" class="activities-list">
+                    <!-- Activities will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Agricultural Income Optimization System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
+

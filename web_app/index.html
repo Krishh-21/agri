@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Kisan Sathi Sathi — Farm Advisory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#05090f;--bg2:#090e16;--bg3:#060b10;
+  --gold:#d4a843;--gold2:#f0c96a;--gold3:#8a6b20;
+  --green:#1a4a2e;--green2:#2d7a4f;--green3:#4aad72;
+  --cream:#f2ead8;--cream2:#b8ad96;--dim:#454840;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'Space Grotesk',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:var(--sans);overflow-x:hidden;cursor:none}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--dim);border-radius:2px}
+
+/* CURSOR */
+#cd{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s}
+#cr{position:fixed;width:38px;height:38px;border-radius:50%;border:1px solid rgba(212,168,67,.3);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .28s,height .28s,border-color .28s}
+body:has(a:hover) #cr,body:has(button:hover) #cr{width:58px;height:58px;border-color:var(--gold)}
+
+/* BG CANVAS */
+#bgc{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ============================
+   NAV
+============================ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 52px;transition:all .5s;
+}
+nav.sc{background:rgba(5,9,15,.9);backdrop-filter:blur(22px);border-bottom:1px solid rgba(212,168,67,.07)}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo svg{width:32px;height:32px;flex-shrink:0}
+.logo-t{font-family:var(--serif);font-size:1.15rem;color:var(--cream);letter-spacing:.01em}
+.logo-t i{color:var(--gold);font-style:italic}
+.nl{display:flex;list-style:none;gap:2px}
+.nl a{padding:7px 15px;color:var(--cream2);text-decoration:none;font-size:.77rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;border-radius:7px;transition:all .25s;cursor:none}
+.nl a:hover{color:var(--cream);background:rgba(255,255,255,.05)}
+.ncta{padding:9px 20px;border:1px solid rgba(212,168,67,.35);border-radius:8px;background:transparent;color:var(--gold);text-decoration:none;cursor:none;font-size:.77rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;transition:all .28s;white-space:nowrap}
+.ncta:hover{background:var(--gold);color:var(--bg);border-color:var(--gold);box-shadow:0 0 30px rgba(212,168,67,.2)}
+
+/* ============================
+   HERO
+============================ */
+#hero{
+  position:relative;z-index:10;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:130px 40px 100px;overflow:hidden;
+}
+.hglow{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 65%,rgba(26,74,46,.3) 0%,transparent 70%),
+    radial-gradient(ellipse 35% 25% at 25% 40%,rgba(212,168,67,.05) 0%,transparent 55%),
+    radial-gradient(ellipse 35% 25% at 75% 35%,rgba(212,168,67,.05) 0%,transparent 55%);
+}
+
+/* TAG */
+.htag{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 18px;border:1px solid rgba(212,168,67,.2);border-radius:100px;
+  font-size:.69rem;font-weight:500;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--gold);background:rgba(212,168,67,.04);
+  margin-bottom:38px;opacity:0;transform:translateY(16px);
+}
+.htag-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:pd 2.2s ease-in-out infinite}
+@keyframes pd{0%,100%{box-shadow:0 0 0 0 rgba(212,168,67,.5)}50%{box-shadow:0 0 0 5px rgba(212,168,67,0)}}
+
+/* TITLE */
+.htitle{
+  font-family:var(--serif);
+  font-size:clamp(4rem,11vw,11rem);
+  font-weight:400;line-height:.9;letter-spacing:-.025em;
+  color:var(--cream);margin-bottom:14px;opacity:0;
+}
+.htitle em{font-style:italic;color:var(--gold)}
+.htitle .gc{color:var(--green3)}
+
+/* SUB */
+.hsub{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(1.1rem,2vw,1.55rem);font-weight:400;
+  color:var(--cream2);letter-spacing:.03em;
+  max-width:580px;line-height:1.6;margin-bottom:48px;
+  opacity:0;transform:translateY(14px);
+}
+
+/* BUTTONS */
+.hbtns{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;opacity:0;transform:translateY(14px)}
+.bp{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:15px 32px;background:var(--gold);color:var(--bg);
+  border-radius:9px;text-decoration:none;cursor:none;
+  font-size:.81rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  transition:all .3s;
+}
+.bp:hover{background:var(--gold2);box-shadow:0 10px 38px rgba(212,168,67,.3);transform:translateY(-2px)}
+.bg{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:15px 28px;border:1px solid rgba(242,234,216,.16);border-radius:9px;
+  color:var(--cream2);text-decoration:none;cursor:none;
+  font-size:.81rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;
+  transition:all .3s;
+}
+.bg:hover{border-color:rgba(242,234,216,.38);color:var(--cream);background:rgba(255,255,255,.04)}
+
+/* STAT FLOATERS */
+.flt{position:absolute;inset:0;pointer-events:none}
+.fc{
+  position:absolute;padding:13px 17px;
+  background:rgba(9,14,22,.78);border:1px solid rgba(212,168,67,.15);
+  border-radius:12px;backdrop-filter:blur(14px);
+  opacity:0;
+}
+.fcv{font-family:var(--serif);font-size:1.65rem;color:var(--gold);display:block;line-height:1.1}
+.fcl{font-size:.61rem;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin-top:3px;display:block}
+.fc1{top:24%;left:5%}.fc2{top:30%;right:4.5%}.fc3{bottom:26%;left:6%}.fc4{bottom:30%;right:5.5%}
+@keyframes fa{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+@keyframes fb{0%,100%{transform:translateY(0) rotate(1.5deg)}50%{transform:translateY(-14px) rotate(-1deg)}}
+.fc1,.fc3{animation:fa 7s ease-in-out infinite}.fc2,.fc4{animation:fb 8s ease-in-out infinite 1s}
+
+/* SCROLL HINT */
+.schi{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0}
+.schi span{font-size:.61rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.schl{width:1px;height:46px;background:linear-gradient(to bottom,var(--gold),transparent);animation:dp 2.3s ease-in-out infinite}
+@keyframes dp{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============================
+   SECTION SHARED
+============================ */
+.container{max-width:1180px;margin:0 auto}
+.stag{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:block;opacity:0}
+.sh2{font-family:var(--serif);font-size:clamp(2.6rem,4.5vw,5rem);font-weight:400;line-height:1.0;color:var(--cream);letter-spacing:-.025em;opacity:0}
+.sh2 em{font-style:italic;color:var(--gold)}
+.sh2.center{text-align:center}
+
+/* ============================
+   ABOUT
+============================ */
+#about{
+  position:relative;z-index:10;padding:160px 60px;
+  background:linear-gradient(to bottom,transparent,var(--bg2) 14%,var(--bg2) 86%,transparent);
+}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.atxt{opacity:0;transform:translateX(-28px)}
+.atxt .stag{opacity:1;transform:none}
+.atxt .sh2{opacity:1;transform:none;margin-bottom:26px}
+.ap{color:var(--cream2);font-size:.94rem;line-height:1.88}
+.ap+.ap{margin-top:16px}
+.ap strong{color:var(--cream)}
+/* pills row */
+.apills{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+.apill{
+  display:flex;align-items:center;gap:7px;
+  padding:7px 14px;border:1px solid rgba(212,168,67,.15);border-radius:100px;
+  font-size:.74rem;color:var(--cream2);background:rgba(212,168,67,.03);
+  transition:all .25s;
+}
+.apill:hover{border-color:rgba(212,168,67,.3);color:var(--cream)}
+.apill span{width:5px;height:5px;border-radius:50%;background:var(--green3);flex-shrink:0}
+
+/* Globe box */
+.avis{opacity:0;transform:translateX(28px)}
+.globe-box{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1;background:var(--bg3)}
+#globeC{display:block;width:100%;height:100%}
+.globe-frame{position:absolute;inset:0;border:1px solid rgba(212,168,67,.12);border-radius:20px;pointer-events:none}
+.gc-corner{position:absolute;width:13px;height:13px;border-color:var(--gold);border-style:solid;opacity:.45}
+.gc-corner.tl{top:10px;left:10px;border-width:1px 0 0 1px}
+.gc-corner.tr{top:10px;right:10px;border-width:1px 1px 0 0}
+.gc-corner.bl{bottom:10px;left:10px;border-width:0 0 1px 1px}
+.gc-corner.br{bottom:10px;right:10px;border-width:0 1px 1px 0}
+.globe-tag{
+  position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
+  padding:5px 14px;background:rgba(5,9,15,.72);backdrop-filter:blur(10px);
+  border:1px solid rgba(212,168,67,.13);border-radius:100px;
+  font-size:.64rem;color:var(--cream2);letter-spacing:.06em;white-space:nowrap;
+}
+
+/* ============================
+   MODULES
+============================ */
+#modules{position:relative;z-index:10;padding:120px 60px;background:var(--bg)}
+.mgrid{
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;
+  background:rgba(212,168,67,.06);border-radius:22px;overflow:hidden;
+  border:1px solid rgba(212,168,67,.1);margin-top:64px;
+}
+.mt{
+  background:var(--bg);padding:52px 46px;position:relative;overflow:hidden;
+  cursor:none;transition:background .4s;opacity:0;transform:translateY(24px);
+  perspective:800px;
+}
+.mt::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 5% 5%,rgba(212,168,67,.045) 0%,transparent 55%);opacity:0;transition:opacity .4s}
+.mt:hover{background:#0b1610}.mt:hover::before{opacity:1}
+.mn{position:absolute;top:20px;right:24px;font-family:var(--serif);font-size:5rem;color:rgba(212,168,67,.04);line-height:1;transition:color .4s}
+.mt:hover .mn{color:rgba(212,168,67,.1)}
+.mico{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(26,74,46,.28);border:1px solid rgba(45,122,79,.22);margin-bottom:22px}
+.mico svg{width:22px;height:22px}
+.mttl{font-family:var(--serif);font-size:1.6rem;font-weight:400;color:var(--cream);margin-bottom:11px;letter-spacing:-.01em}
+.mttl em{font-style:italic;color:var(--gold)}
+.mdsc{color:var(--cream2);font-size:.87rem;line-height:1.82;margin-bottom:26px}
+.mmet{display:flex;align-items:baseline;gap:8px;padding-top:17px;border-top:1px solid rgba(212,168,67,.09)}
+.mmv{font-family:var(--serif);font-size:2.1rem;font-weight:400;color:var(--gold);line-height:1}
+.mml{font-size:.67rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.marr{position:absolute;bottom:26px;right:26px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(212,168,67,.15);display:flex;align-items:center;justify-content:center;color:var(--gold);opacity:0;font-size:.9rem;transition:opacity .28s,transform .28s,background .28s}
+.mt:hover .marr{opacity:1;transform:translate(2px,-2px);background:rgba(212,168,67,.08)}
+
+/* ============================
+   STATS
+============================ */
+#stats{
+  position:relative;z-index:10;padding:120px 60px;overflow:hidden;
+  background:linear-gradient(135deg,var(--bg2) 0%,var(--bg) 50%,var(--bg2) 100%);
+}
+#statsC{position:absolute;inset:0;pointer-events:none;opacity:.25}
+.sth{font-family:var(--serif);font-size:clamp(2.2rem,3.8vw,4rem);font-weight:400;color:var(--cream);text-align:center;margin-bottom:68px;letter-spacing:-.022em;line-height:1.1;opacity:0}
+.sth em{font-style:italic;color:var(--gold)}
+.stgrid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  background:rgba(212,168,67,.07);border-radius:20px;overflow:hidden;
+  border:1px solid rgba(212,168,67,.1);
+}
+.stc{background:rgba(5,9,15,.92);padding:52px 34px;text-align:center;transition:background .3s;opacity:0;transform:translateY(18px)}
+.stc:hover{background:#0c1510}
+.stv{font-family:var(--serif);font-size:clamp(3.2rem,6vw,6rem);font-weight:400;color:var(--gold);line-height:1;display:block;letter-spacing:-.03em}
+.stl{font-size:.67rem;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;margin-top:10px;display:block}
+.std{font-size:.82rem;color:var(--cream2);margin-top:11px;line-height:1.65}
+
+/* ============================
+   TECHNOLOGY
+============================ */
+#tech{position:relative;z-index:10;padding:120px 60px;background:var(--bg)}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+.tit{
+  padding:24px 20px;border:1px solid rgba(212,168,67,.08);border-radius:13px;
+  transition:all .3s;opacity:0;transform:translateY(16px);cursor:none;
+}
+.tit:hover{border-color:rgba(212,168,67,.25);background:rgba(212,168,67,.025);transform:translateY(-4px)}
+.tdot{width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.55;margin-bottom:13px}
+.tn{font-family:var(--serif);font-size:.98rem;font-weight:400;color:var(--cream);margin-bottom:6px}
+.td{font-size:.77rem;color:var(--dim);line-height:1.62}
+
+/* ============================
+   CTA
+============================ */
+#cta{position:relative;z-index:10;padding:160px 60px;text-align:center;overflow:hidden}
+#ctaC{position:absolute;inset:0;pointer-events:none}
+.cta-glow{position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 50%,rgba(26,74,46,.18) 0%,transparent 70%);pointer-events:none}
+.ctai{position:relative;z-index:2}
+.ctag{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;display:block;opacity:0}
+.ctah{font-family:var(--serif);font-size:clamp(3rem,8.5vw,9rem);font-weight:400;line-height:.9;letter-spacing:-.03em;color:var(--cream);margin-bottom:30px;opacity:0}
+.ctah em{font-style:italic;color:var(--gold)}
+.ctas{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--cream2);margin-bottom:46px;opacity:0}
+.ctabw{opacity:0}
+.bct{
+  display:inline-flex;align-items:center;gap:11px;
+  padding:19px 50px;background:var(--gold);color:var(--bg);
+  border-radius:11px;text-decoration:none;cursor:none;
+  font-size:.83rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+  transition:all .3s;
+}
+.bct:hover{background:var(--gold2);box-shadow:0 16px 52px rgba(212,168,67,.36);transform:translateY(-3px) scale(1.02)}
+.bct svg{transition:transform .3s}
+.bct:hover svg{transform:translateX(4px)}
+
+/* ============================
+   FOOTER
+============================ */
+footer{
+  position:relative;z-index:10;padding:34px 60px;
+  border-top:1px solid rgba(212,168,67,.07);background:var(--bg);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.flogo{font-family:var(--serif);font-size:.92rem;color:var(--cream2)}
+.flogo em{color:var(--gold);font-style:italic}
+.fcopy{font-size:.69rem;color:var(--dim)}
+.flinks{display:flex;gap:20px;list-style:none}
+.flinks a{font-size:.69rem;color:var(--dim);text-decoration:none;transition:color .25s;cursor:none}
+.flinks a:hover{color:var(--gold)}
+
+/* ============================
+   RESPONSIVE
+============================ */
+@media(max-width:1024px){
+  nav{padding:18px 26px}.nl{display:none}
+  #about,#modules,#stats,#tech,#cta{padding:80px 28px}
+  .agrid{grid-template-columns:1fr;gap:48px}
+  .mgrid{grid-template-columns:1fr}
+  .stgrid{grid-template-columns:1fr}
+  .tgrid{grid-template-columns:1fr 1fr}
+  footer{flex-direction:column;gap:13px;padding:26px 28px;text-align:center}
+  .flinks{justify-content:center}
+}
+@media(max-width:620px){
+  #hero{padding:110px 22px 80px}.htitle{font-size:3.8rem}
+  .flt{display:none}.tgrid{grid-template-columns:1fr}
+  #cta{padding:100px 22px}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cd"></div>
+<div id="cr"></div>
+
+<!-- BACKGROUND PARTICLE CANVAS -->
+<canvas id="bgc"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <svg viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="15" stroke="#d4a843" stroke-width=".9"/>
+      <path d="M16 4 Q21 10 16 16 Q11 10 16 4Z" fill="#d4a843" opacity=".88"/>
+      <path d="M16 16 Q21 22 16 28 Q11 22 16 16Z" fill="#d4a843" opacity=".5"/>
+      <line x1="16" y1="4" x2="16" y2="28" stroke="#d4a843" stroke-width=".7"/>
+    </svg>
+    <span class="logo-t">AI Kisan <i>Sathi Sathi</i></span>
+  </a>
+  <ul class="nl">
+    <li><a href="#about">About</a></li>
+    <li><a href="#modules">Modules</a></li>
+    <li><a href="#stats">Results</a></li>
+    <li><a href="#tech">Technology</a></li>
+  </ul>
+  <a href="login.html" class="ncta">Login →</a>
+</nav>
+
+<!-- ========================
+     HERO
+======================== -->
+<section id="hero">
+  <div class="hglow"></div>
+  <div class="flt">
+    <div class="fc fc1"><span class="fcv">94.1%</span><span class="fcl">Crop accuracy</span></div>
+    <div class="fc fc2"><span class="fcv">~23%</span><span class="fcl">Income growth</span></div>
+    <div class="fc fc3"><span class="fcv">R² 0.89</span><span class="fcl">Yield precision</span></div>
+    <div class="fc fc4"><span class="fcv">3,750</span><span class="fcl">Farm seasons</span></div>
+  </div>
+  <div class="htag" id="htag"><span class="htag-dot"></span>AI-Powered Farm Intelligence</div>
+  <h1 class="htitle" id="htitle">
+    Where <em>Data</em><br/>meets the<br/><span class="gc">Harvest</span>
+  </h1>
+  <p class="hsub" id="hsub">Transforming India's 86 million smallholder farms through satellite intelligence, predictive AI, and multi-objective optimisation.</p>
+  <div class="hbtns" id="hbtns">
+    <a href="login.html" class="bp">
+      Access Platform
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </a>
+    <a href="designs/dashboard.html" class="bg">Preview Dashboard &amp; Profile</a>
+  </div>
+  <div class="schi" id="schi"><span>Scroll</span><div class="schl"></div></div>
+</section>
+
+<!-- ========================
+     ABOUT
+======================== -->
+<section id="about">
+  <div class="container">
+    <div class="agrid">
+      <div class="atxt" id="atxt">
+        <span class="stag">The Challenge</span>
+        <h2 class="sh2" style="margin-bottom:24px">Every season is a<br/><em>high-stakes</em> wager</h2>
+        <p class="ap">For 86.2% of India's farming households — classified as marginal or small — three variables determine survival: weather, yield, and market price. When any one fails, the cascade is devastating.</p>
+        <p class="ap">AgriMind AI closes the information gap. By fusing satellite imagery, 15 years of market data, and calibrated AI models, it delivers <strong>personalised, explainable, multilingual guidance</strong> to every smallholder.</p>
+        <div class="apills">
+          <div class="apill"><span></span>Satellite-powered</div>
+          <div class="apill"><span></span>Voice-enabled</div>
+          <div class="apill"><span></span>Market-aware</div>
+          <div class="apill"><span></span>Risk-calibrated</div>
+          <div class="apill"><span></span>Multilingual</div>
+        </div>
+      </div>
+      <div class="avis" id="avis">
+        <div class="globe-box">
+          <canvas id="globeC"></canvas>
+          <div class="globe-frame"></div>
+          <div class="gc-corner tl"></div><div class="gc-corner tr"></div>
+          <div class="gc-corner bl"></div><div class="gc-corner br"></div>
+          <div class="globe-tag">Maharashtra, India · 86M+ farms</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================
+     MODULES
+======================== -->
+<section id="modules">
+  <div class="container">
+    <div style="text-align:center">
+      <span class="stag" id="mtag">Core Intelligence</span>
+      <h2 class="sh2 center" id="mh2">Four engines.<br/><em>One platform.</em></h2>
+    </div>
+    <div class="mgrid">
+      <div class="mt">
+        <span class="mn">01</span>
+        <div class="mico"><svg viewBox="0 0 22 22" fill="none" stroke="#4aad72" stroke-width="1.3" stroke-linecap="round"><path d="M11 2 Q15 6 11 11 Q7 6 11 2Z"/><path d="M11 11 Q15 16 11 20 Q7 16 11 11Z"/><line x1="11" y1="2" x2="11" y2="20" stroke-dasharray="2 2"/></svg></div>
+        <h3 class="mttl"><em>Crop</em> Recommendation</h3>
+        <p class="mdsc">Hybrid stacking ensemble with SHAP-based natural-language explanations in Marathi, Hindi and English. SVD collaborative filtering from 3,750 similar farm profiles across three agro-climatic zones.</p>
+        <div class="mmet"><span class="mmv">0.941</span><span class="mml">Weighted F1-Score · 12 Crop Varieties</span></div>
+        <div class="marr">↗</div>
+      </div>
+      <div class="mt">
+        <span class="mn">02</span>
+        <div class="mico"><svg viewBox="0 0 22 22" fill="none" stroke="#4aad72" stroke-width="1.3" stroke-linecap="round"><polyline points="2,17 6,11 11,13 19,4"/><circle cx="19" cy="4" r="1.5" fill="#4aad72"/></svg></div>
+        <h3 class="mttl"><em>Yield</em> Prediction</h3>
+        <p class="mdsc">TCN fused with LightGBM on 73 engineered features. Sentinel-2 NDVI time-series with attention-based phenological detection and calibrated 90% conformal prediction intervals.</p>
+        <div class="mmet"><span class="mmv">R² 0.893</span><span class="mml">Prediction Accuracy · 90% CI</span></div>
+        <div class="marr">↗</div>
+      </div>
+      <div class="mt">
+        <span class="mn">03</span>
+        <div class="mico"><svg viewBox="0 0 22 22" fill="none" stroke="#4aad72" stroke-width="1.3" stroke-linecap="round"><rect x="2" y="6" width="18" height="13" rx="2"/><path d="M2 10h18"/><circle cx="7" cy="15" r="1" fill="#4aad72"/></svg></div>
+        <h3 class="mttl"><em>Price</em> Forecasting</h3>
+        <p class="mdsc">Bi-LSTM for short-term signals + Prophet-XGBoost for medium-term strategy. GARCH volatility modelling across 5.5M+ daily AGMARKNET price records with MinT hierarchical reconciliation.</p>
+        <div class="mmet"><span class="mmv">6.51%</span><span class="mml">1-Month MAPE · 75.8% Directional</span></div>
+        <div class="marr">↗</div>
+      </div>
+      <div class="mt">
+        <span class="mn">04</span>
+        <div class="mico"><svg viewBox="0 0 22 22" fill="none" stroke="#4aad72" stroke-width="1.3" stroke-linecap="round"><path d="M11 2L2 19h18L11 2z"/><line x1="11" y1="8" x2="11" y2="14"/><circle cx="11" cy="16.5" r=".9" fill="#4aad72"/></svg></div>
+        <h3 class="mttl"><em>Risk</em> Optimisation</h3>
+        <p class="mdsc">NSGA-II multi-objective evolutionary optimiser generating Pareto-optimal farm strategies. 10,000-draw Monte Carlo income simulation with interactive risk-income trade-off slider.</p>
+        <div class="mmet"><span class="mmv">ρ 0.742</span><span class="mml">ARS vs Income Loss · AHP Weights</span></div>
+        <div class="marr">↗</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================
+     STATS
+======================== -->
+<section id="stats">
+  <canvas id="statsC"></canvas>
+  <div class="container" style="position:relative;z-index:2">
+    <h2 class="sth" id="sth">Validated on <em>real farms,</em><br/>real seasons, real stakes.</h2>
+    <div class="stgrid">
+      <div class="stc"><span class="stv" data-t="23" data-s="%">0%</span><span class="stl">Mean income improvement</span><p class="std">Risk-neutral optimisation across marginal farm cohorts in Maharashtra 2022–23</p></div>
+      <div class="stc"><span class="stv" data-t="97.3" data-s="%" data-d="1">0%</span><span class="stl">Top-3 crop accuracy</span><p class="std">Optimal crop appears in top 3 recommendations across all 3,750 test farm-seasons</p></div>
+      <div class="stc"><span class="stv" data-t="43" data-p="−" data-s="%">0%</span><span class="stl">Price forecast error cut</span><p class="std">Bi-LSTM reduces 1-month MAPE from 11.47% to 6.51% versus SARIMA baseline</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================
+     TECH
+======================== -->
+<section id="tech">
+  <div class="container">
+    <span class="stag" id="ttag">Technical Foundation</span>
+    <h2 class="sh2" id="th2">Built on<br/><em>rigorous science.</em></h2>
+    <div class="tgrid">
+      <div class="tit"><div class="tdot"></div><div class="tn">TCN + LightGBM Fusion</div><div class="td">Satellite phenology fused with gradient-boosted tabular regression on 73 features</div></div>
+      <div class="tit"><div class="tdot"></div><div class="tn">Bi-LSTM Price Models</div><div class="td">1–4 week short-term signals; Prophet-XGBoost for 1–6 month strategies</div></div>
+      <div class="tit"><div class="tdot"></div><div class="tn">NSGA-II Optimiser</div><div class="td">Multi-objective evolutionary algorithm for income, risk and water efficiency</div></div>
+      <div class="tit"><div class="tdot"></div><div class="tn">SHAP Explanations</div><div class="td">Plain-language feature attribution in Marathi, Hindi and English</div></div>
+      <div class="tit"><div class="tdot"></div><div class="tn">Sentinel-2 & MODIS</div><div class="td">10m satellite imagery via Google Earth Engine with NDVI time-series</div></div>
+      <div class="tit"><div class="tdot"></div><div class="tn">GARCH Volatility</div><div class="td">Conditional variance modelling across 5.5M+ daily AGMARKNET records</div></div>
+      <div class="tit"><div class="tdot"></div><div class="tn">Monte Carlo Simulation</div><div class="td">10,000-draw income distribution with 90% conformal prediction intervals</div></div>
+      <div class="tit"><div class="tdot"></div><div class="tn">Voice PWA Interface</div><div class="td">Multilingual progressive web app with on-device inference roadmap</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================
+     CTA
+======================== -->
+<section id="cta">
+  <canvas id="ctaC"></canvas>
+  <div class="cta-glow"></div>
+  <div class="ctai">
+    <span class="ctag">Get Started</span>
+    <h2 class="ctah">Ready to turn<br/><em>data</em> into<br/>harvest?</h2>
+    <p class="ctas">Join India's AI-powered farm intelligence platform.</p>
+    <div class="ctabw">
+      <a href="login.html" class="bct">
+        Login to Platform
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M3 8.5h11M9.5 4.5l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="flogo">AI Kisan <em>Sathi Sathi</em></span>
+  <span class="fcopy">© 2025 AgriMind AI · All rights reserved</span>
+  <ul class="flinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#modules">Modules</a></li>
+    <li><a href="classic-home.html">Original App</a></li>
+    <li><a href="designs/index.html">2D Homepage</a></li>
+    <li><a href="http://localhost:3000/">Analytics App</a></li>
+    <li><a href="login.html">Login</a></li>
+  </ul>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script>
+if (typeof anime === 'undefined') {
+  const fallback = document.createElement('style');
+  fallback.textContent = 'body,a,button{cursor:auto!important}#htag,#htitle,#hsub,#hbtns,.stag,.sh2,.atxt,.avis,.mt,.sth,.stc,.tit,.ctag,.ctah,.ctas,.ctabw{opacity:1!important;transform:none!important}';
+  document.head.appendChild(fallback);
+}
+</script>
+<script>
+/* ============================================================
+   CURSOR
+============================================================ */
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cd.style.left=mx+'px';cd.style.top=my+'px';
+});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop)})();
+
+/* ============================================================
+   NAV
+============================================================ */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sc',scrollY>55));
+
+/* ============================================================
+   BACKGROUND CANVAS — rising field particles
+============================================================ */
+(function(){
+  const cv=document.getElementById('bgc'),ctx=cv.getContext('2d');
+  let W,H,pts=[];
+  const resize=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};
+  resize();window.addEventListener('resize',resize);
+
+  class Dot{
+    constructor(){this.reset(true)}
+    reset(init){
+      this.x=Math.random()*W;
+      this.y=init?Math.random()*H:H+10;
+      this.vy=-(0.25+Math.random()*.85);
+      this.vx=(Math.random()-.5)*.22;
+      this.r=Math.random()*1.6+.3;
+      this.life=0;this.max=160+Math.random()*220;
+      this.type=Math.random();
+    }
+    step(){
+      this.x+=this.vx;this.y+=this.vy;this.life++;
+      if(this.life>this.max||this.y<-8)this.reset(false);
+    }
+    draw(){
+      const p=this.life/this.max;
+      const a=p<.15?p/.15:p>.65?(1-p)/.35:1;
+      ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+      if(this.type>.58)ctx.fillStyle=`rgba(212,168,67,${a*.6})`;
+      else if(this.type>.3)ctx.fillStyle=`rgba(74,173,114,${a*.42})`;
+      else ctx.fillStyle=`rgba(45,122,79,${a*.3})`;
+      ctx.fill();
+    }
+  }
+
+  for(let i=0;i<280;i++)pts.push(new Dot());
+
+  // grid
+  function grid(){
+    ctx.save();ctx.strokeStyle='rgba(26,74,46,.055)';ctx.lineWidth=.5;
+    const s=72;
+    for(let x=0;x<W;x+=s){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+    for(let y=0;y<H;y+=s){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+    ctx.restore();
+  }
+
+  let pmx=W*.5,pmy=H*.5;
+  document.addEventListener('mousemove',e=>{pmx=e.clientX;pmy=e.clientY});
+
+  (function loop(){
+    ctx.clearRect(0,0,W,H);
+    grid();
+    pts.forEach(p=>{
+      const dx=p.x-pmx,dy=p.y-pmy,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<90){const f=(90-d)/90*.35;p.x+=dx/d*f;p.y+=dy/d*f}
+      p.step();p.draw();
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ============================================================
+   GLOBE CANVAS
+============================================================ */
+(function(){
+  const cv=document.getElementById('globeC');
+  const box=cv.parentElement;
+  const S=box.offsetWidth||400;
+  const dpr=Math.min(devicePixelRatio,2);
+  cv.width=cv.height=S*dpr;cv.style.width=cv.style.height=S+'px';
+  const ctx=cv.getContext('2d');
+  const cx=cv.width/2,cy=cv.height/2,R=cx*.7;
+  let ang=0;
+
+  // Sphere dots
+  const dots=[];
+  for(let lat=-85;lat<=85;lat+=9){
+    const cr2=Math.abs(Math.cos(lat*Math.PI/180));
+    const n=Math.max(1,Math.round(cr2*26));
+    for(let i=0;i<n;i++){
+      dots.push({lat,lon:(i/n)*360-180,g:Math.random()>.72});
+    }
+  }
+
+  // Maharashtra farm coords
+  const farms=[[18.5,73.9],[16.7,74.2],[21.1,79.1],[17.3,78.5],[19.9,75.3],[20.7,77.0],[18.1,74.6],[22.3,73.2],[15.3,75.1],[23.2,77.4],[20.0,76.0],[19.0,74.0]];
+
+  function proj(lat,lon,rot){
+    const phi=(90-lat)*Math.PI/180,theta=(lon+rot)*Math.PI/180;
+    const x3=Math.sin(phi)*Math.cos(theta);
+    const y3=Math.cos(phi);
+    const z3=Math.sin(phi)*Math.sin(theta);
+    return{x:cx+x3*R,y:cy-y3*R,z:z3,v:z3>-.08};
+  }
+
+  function frame(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ang+=.22;
+
+    // Atmosphere rings
+    [.84,.94,1.04].forEach((r,i)=>{
+      ctx.beginPath();ctx.arc(cx,cy,R*r,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(212,168,67,${.07-.02*i})`;
+      ctx.lineWidth=i===2?1:.5;ctx.stroke();
+    });
+
+    // Sphere dots
+    dots.forEach(d=>{
+      const{x,y,z,v}=proj(d.lat,d.lon,ang);if(!v)return;
+      const br=.25+z*.75,sz=(d.g?.9:.55)*dpr;
+      ctx.beginPath();ctx.arc(x,y,sz,0,Math.PI*2);
+      ctx.fillStyle=d.g?`rgba(212,168,67,${br*.78})`:`rgba(74,173,114,${br*.5})`;
+      ctx.fill();
+    });
+
+    // Farm hotspots
+    const t=Date.now()*.0028;
+    farms.forEach(([lat,lon],i)=>{
+      const{x,y,z,v}=proj(lat,lon,ang);if(!v||z<.15)return;
+      const a=z*.88,pulse=Math.sin(t+i*.7)*.5+.5;
+      ctx.beginPath();ctx.arc(x,y,(1.4+pulse*.7)*dpr,0,Math.PI*2);
+      ctx.fillStyle=`rgba(212,168,67,${a})`;ctx.fill();
+      ctx.beginPath();ctx.arc(x,y,(3.2+pulse*1.6)*dpr,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(212,168,67,${a*.3})`;ctx.lineWidth=.6*dpr;ctx.stroke();
+    });
+
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ============================================================
+   STATS CANVAS — animated bars
+============================================================ */
+(function(){
+  const cv=document.getElementById('statsC');
+  const sec=document.getElementById('stats');
+  const resize=()=>{cv.width=sec.offsetWidth;cv.height=sec.offsetHeight||600};
+  resize();
+  const ctx=cv.getContext('2d');
+  const bars=[];
+  for(let i=0;i<28;i++){
+    bars.push({x:(i/(27))*cv.width,h:20+Math.random()*60,phase:Math.random()*Math.PI*2,sp:.6+Math.random()*.8,g:Math.random()>.55});
+  }
+  let t=0;
+  (function loop(){
+    ctx.clearRect(0,0,cv.width,cv.height);t+=.012;
+    bars.forEach(b=>{
+      const h=b.h*(0.7+Math.sin(t*b.sp+b.phase)*.3);
+      const a=.08+Math.sin(t*b.sp*.7+b.phase)*.04;
+      ctx.fillStyle=b.g?`rgba(212,168,67,${a})`:`rgba(74,173,114,${a*.7})`;
+      ctx.fillRect(b.x-2,cv.height-h,4,h);
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ============================================================
+   CTA CANVAS — golden vortex
+============================================================ */
+(function(){
+  const cv=document.getElementById('ctaC');
+  const sec=document.getElementById('cta');
+  cv.width=sec.offsetWidth||1200;cv.height=sec.offsetHeight||700;
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height,cx=W/2,cy=H/2;
+  const pts=[];
+  for(let i=0;i<600;i++)pts.push({
+    a:Math.random()*Math.PI*2,
+    r:20+Math.random()*Math.min(W,H)*.38,
+    yo:(Math.random()-.5)*H*.65,
+    sp:(.003+Math.random()*.007)*(Math.random()>.5?1:-1)
+  });
+  (function loop(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.a+=p.sp;
+      const x=cx+Math.cos(p.a)*p.r,y=cy+p.yo;
+      const dist=Math.sqrt((x-cx)**2+(y-cy)**2);
+      const a=Math.max(0,.48-dist/(Math.min(W,H)*.44));
+      ctx.beginPath();ctx.arc(x,y,.75,0,Math.PI*2);
+      ctx.fillStyle=`rgba(212,168,67,${a*.65})`;ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ============================================================
+   ANIME.JS HERO ENTRANCE
+============================================================ */
+window.addEventListener('load',()=>{
+  anime.timeline({easing:'easeOutExpo'})
+    .add({targets:'#htag',opacity:[0,1],translateY:[16,0],duration:750,delay:350})
+    .add({targets:'#htitle',opacity:[0,1],translateY:[36,0],duration:1000},'-=350')
+    .add({targets:'#hsub',opacity:[0,1],translateY:[14,0],duration:700},'-=550')
+    .add({targets:'#hbtns',opacity:[0,1],translateY:[14,0],duration:600},'-=400')
+    .add({targets:'.fc',opacity:[0,1],duration:600,delay:anime.stagger(90)},'-=300')
+    .add({targets:'#schi',opacity:[0,1],duration:500},'-=100');
+});
+
+/* ============================================================
+   SCROLL-TRIGGERED ANIMATIONS
+============================================================ */
+function reveal(sel,props,threshold=.15){
+  const els=document.querySelectorAll(sel);if(!els.length)return;
+  const o=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){anime({targets:e.target,...props,easing:'easeOutExpo'});o.unobserve(e.target)}
+    });
+  },{threshold,rootMargin:'0px 0px -44px 0px'});
+  els.forEach(el=>o.observe(el));
+}
+
+// About
+reveal('#atxt',{opacity:[0,1],translateX:[-28,0],duration:850});
+reveal('#avis',{opacity:[0,1],translateX:[28,0],duration:950});
+reveal('#mtag',{opacity:[0,1],translateY:[12,0],duration:550});
+reveal('#mh2',{opacity:[0,1],translateY:[20,0],duration:750,delay:80});
+reveal('#ttag',{opacity:[0,1],translateY:[12,0],duration:550});
+reveal('#th2',{opacity:[0,1],translateY:[20,0],duration:750,delay:80});
+reveal('#sth',{opacity:[0,1],translateY:[20,0],duration:750});
+
+// Module tiles
+const mts=document.querySelectorAll('.mt');
+const mo=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){
+    anime({targets:'.mt',opacity:[0,1],translateY:[24,0],duration:800,delay:anime.stagger(95),easing:'easeOutExpo'});
+    mo.disconnect();
+  }
+},{threshold:.06});
+if(mts[0])mo.observe(mts[0]);
+
+// Stats
+const stcs=document.querySelectorAll('.stc');
+const so=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){
+    anime({targets:'.stc',opacity:[0,1],translateY:[18,0],duration:750,delay:anime.stagger(120),easing:'easeOutExpo'});
+    document.querySelectorAll('.stv[data-t]').forEach(el=>{
+      const tg=parseFloat(el.dataset.t),s=el.dataset.s||'',p=el.dataset.p||'',d=parseInt(el.dataset.d||0);
+      anime({targets:{v:0},v:tg,duration:2000,easing:'easeOutExpo',delay:250,
+        update(a){el.textContent=p+parseFloat(a.animations[0].currentValue).toFixed(d)+s}});
+    });
+    so.disconnect();
+  }
+},{threshold:.15});
+if(stcs[0])so.observe(stcs[0]);
+
+// Tech items
+const tits=document.querySelectorAll('.tit');
+const to=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){
+    anime({targets:'.tit',opacity:[0,1],translateY:[16,0],duration:600,delay:anime.stagger(50),easing:'easeOutExpo'});
+    to.disconnect();
+  }
+},{threshold:.07});
+if(tits[0])to.observe(tits[0]);
+
+// CTA
+const co=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){
+    anime({targets:['.ctag','.ctah','.ctas','.ctabw'],opacity:[0,1],translateY:[26,0],duration:850,delay:anime.stagger(130),easing:'easeOutExpo'});
+    co.disconnect();
+  }
+},{threshold:.18});
+const ctaSec=document.getElementById('cta');
+if(ctaSec)co.observe(ctaSec);
+
+/* ============================================================
+   MODULE TILE 3D TILT
+============================================================ */
+document.querySelectorAll('.mt').forEach(t=>{
+  t.style.transformStyle='preserve-3d';
+  t.addEventListener('mousemove',e=>{
+    const r=t.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    anime({targets:t,rotateY:x*8,rotateX:-y*6,translateZ:10,duration:220,easing:'easeOutQuad'});
+  });
+  t.addEventListener('mouseleave',()=>{
+    anime({targets:t,rotateY:0,rotateX:0,translateZ:0,duration:520,easing:'easeOutExpo'});
+  });
+});
+
+/* ============================================================
+   SMOOTH SCROLL
+============================================================ */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href');if(id==='#')return;
+    const el=document.querySelector(id);
+    if(el){e.preventDefault();window.scrollTo({top:el.offsetTop-74,behavior:'smooth'})}
+  });
+});
+</script>
+</body>
+</html>

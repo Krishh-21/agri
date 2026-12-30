@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Calendar - AgriOptimize</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-enhanced.css">
+    <link rel="stylesheet" href="styles-premium.css">
+    <link rel="stylesheet" href="styles-page-specific.css">
+</head>
+<body class="calendar-page">
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="icon">🌾</span>
+                <span>AgriOptimize</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="calendar.html" class="nav-link active">📅 Calendar</a>
+                <a href="fields.html" class="nav-link">My Fields</a>
+                <span class="nav-link" id="userGreeting" style="display: none;"></span>
+                <a href="#" class="nav-link" id="logoutLink" style="display: none;">Logout</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>📅 Crop Calendar</h1>
+                <p>Manage your farming tasks and schedule</p>
+                <button class="btn btn-primary" id="addTaskBtn">+ Add Task</button>
+            </div>
+
+            <!-- Upcoming Tasks -->
+            <div class="section-header">
+                <h2>Upcoming Tasks (Next 7 Days)</h2>
+            </div>
+            <div id="upcomingTasks" class="tasks-list">
+                <!-- Tasks will be loaded here -->
+            </div>
+
+            <!-- All Tasks -->
+            <div class="section-header">
+                <h2>All Tasks</h2>
+            </div>
+            <div class="filters-bar">
+                <select id="taskFieldFilter" class="form-control">
+                    <option value="">All Fields</option>
+                </select>
+                <select id="taskActivityFilter" class="form-control">
+                    <option value="">All Activities</option>
+                    <option value="planting">Planting</option>
+                    <option value="fertilizing">Fertilizing</option>
+                    <option value="irrigation">Irrigation</option>
+                    <option value="harvesting">Harvesting</option>
+                    <option value="pest_control">Pest Control</option>
+                    <option value="other">Other</option>
+                </select>
+                <button class="btn btn-secondary" onclick="applyTaskFilters()">Apply</button>
+            </div>
+            <div id="allTasks" class="tasks-list">
+                <!-- Tasks will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Task Modal -->
+    <div id="taskModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeTaskModal()">&times;</span>
+            <h2>Add Calendar Task</h2>
+            <form id="taskForm" class="form">
+                <div class="form-group">
+                    <label>Field</label>
+                    <select id="taskFieldId" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Crop Name</label>
+                    <input type="text" id="taskCropName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Activity Type</label>
+                    <select id="taskActivityType" class="form-control" required>
+                        <option value="planting">Planting</option>
+                        <option value="fertilizing">Fertilizing</option>
+                        <option value="irrigation">Irrigation</option>
+                        <option value="harvesting">Harvesting</option>
+                        <option value="pest_control">Pest Control</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Scheduled Date</label>
+                    <input type="datetime-local" id="taskScheduledDate" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Reminder (days before)</label>
+                    <input type="number" id="taskReminderDays" class="form-control" value="7" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="taskNotes" class="form-control" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save Task</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Agricultural Income Optimization System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/calendar.js"></script>
+</body>
+</html>
+

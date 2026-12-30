@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>उपज भविष्यवाणी | Yield Predictor - AgriOptimize</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-enhanced.css">
+    <link rel="stylesheet" href="styles-premium.css">
+    <link rel="stylesheet" href="styles-language.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="icon">🌾</span>
+                <span>AgriOptimize</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link" data-i18n="home">Home</a>
+                <a href="crop-recommendation.html" class="nav-link" data-i18n="cropRecommendation">Crop Recommendation</a>
+                <a href="yield-predictor.html" class="nav-link active">📊 Yield Predictor</a>
+                <a href="price-forecast.html" class="nav-link">💰 Price Forecast</a>
+                <a href="fields.html" class="nav-link" data-i18n="myFields">My Fields</a>
+                <a href="admin.html" class="nav-link" style="color: var(--accent-color);">👥 Admin</a>
+                <a href="login.html" class="nav-link" id="loginLink" data-i18n="login">Login</a>
+                <span class="nav-link" id="userGreeting" style="display: none; color: var(--primary-color); font-weight: 600;"></span>
+                <a href="#" class="nav-link" id="logoutLink" style="display: none;" data-i18n="logout">Logout</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>📊 उपज भविष्यवाणी | Yield Predictor</h1>
+                <p>Predict crop yields based on soil and weather conditions | मिट्टी और मौसम की स्थिति के आधार पर फसल उपज की भविष्यवाणी करें</p>
+            </div>
+
+            <div class="content-grid">
+                <!-- Input Form -->
+                <div class="card">
+                    <h2>Field Conditions</h2>
+                    <form id="yieldForm" class="form">
+                        <div class="form-group">
+                            <label for="cropName">Crop Name / फसल का नाम *</label>
+                            <select id="cropName" name="cropName" required>
+                                <option value="">Select a crop...</option>
+                                <option value="rice">Rice (चावल)</option>
+                                <option value="wheat">Wheat (गेहूं)</option>
+                                <option value="maize">Maize (मक्का)</option>
+                                <option value="cotton">Cotton (कपास)</option>
+                                <option value="chickpea">Chickpea (चना)</option>
+                                <option value="sugarcane">Sugarcane (गन्ना)</option>
+                                <option value="potato">Potato (आलू)</option>
+                                <option value="tomato">Tomato (टमाटर)</option>
+                                <option value="groundnut">Groundnut (मूंगफली)</option>
+                                <option value="soybean">Soybean (सोयाबीन)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="area">Field Area (acres) / खेत का क्षेत्रफल *</label>
+                            <input type="number" id="area" name="area" min="0.1" step="0.1" value="1" required>
+                        </div>
+
+                        <h3 style="margin-top: 2rem; margin-bottom: 1rem; color: var(--primary-color);">Soil Parameters / मिट्टी के मापदंड</h3>
+
+                        <div class="form-group">
+                            <label for="nitrogen">Nitrogen (N) - kg/acre</label>
+                            <input type="number" id="nitrogen" name="nitrogen" min="0" step="0.1" value="80" required>
+                            <small>Typical range: 20-200 kg/acre</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phosphorus">Phosphorus (P) - kg/acre</label>
+                            <input type="number" id="phosphorus" name="phosphorus" min="0" step="0.1" value="40" required>
+                            <small>Typical range: 15-100 kg/acre</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="potassium">Potassium (K) - kg/acre</label>
+                            <input type="number" id="potassium" name="potassium" min="0" step="0.1" value="40" required>
+                            <small>Typical range: 20-100 kg/acre</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ph">Soil pH</label>
+                            <input type="number" id="ph" name="ph" min="0" max="14" step="0.1" value="6.5" required>
+                            <small>Typical range: 5.0-8.0</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="organicCarbon">Organic Carbon (%)</label>
+                            <input type="number" id="organicCarbon" name="organicCarbon" min="0" step="0.1" value="1.0">
+                            <small>Optional - Typical range: 0.3-2.5%</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="electricalConductivity">Electrical Conductivity (dS/m)</label>
+                            <input type="number" id="electricalConductivity" name="electricalConductivity" min="0" step="0.1" value="0.5">
+                            <small>Optional - Typical range: 0.1-2.0 dS/m</small>
+                        </div>
+
+                        <h3 style="margin-top: 2rem; margin-bottom: 1rem; color: var(--primary-color);">Climate Conditions / जलवायु स्थितियां</h3>
+
+                        <div class="form-group">
+                            <label for="temperature">Temperature (°C) / तापमान</label>
+                            <input type="number" id="temperature" name="temperature" min="-10" max="50" step="0.1" value="25" required>
+                            <small>Average temperature during growing season</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="humidity">Humidity (%) / आर्द्रता</label>
+                            <input type="number" id="humidity" name="humidity" min="0" max="100" step="0.1" value="70" required>
+                            <small>Average relative humidity</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rainfall">Rainfall (mm) / वर्षा</label>
+                            <input type="number" id="rainfall" name="rainfall" min="0" step="1" value="150" required>
+                            <small>Total rainfall during growing season</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="irrigationAvailable" name="irrigationAvailable" checked>
+                                Irrigation Available / सिंचाई उपलब्ध
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            📊 Predict Yield
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results -->
+                <div class="card" id="resultsCard" style="display: none;">
+                    <h2>Yield Prediction Results</h2>
+                    <div id="resultsContent">
+                        <!-- Results will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Agricultural Income Optimization System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui-enhancements.js"></script>
+    <script src="js/yield-predictor.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,13 @@
++.env
+.env.*
+.runtime/
+.venv/
+venv/
+node_modules/
+build/
+__pycache__/
+*.py[cod]
+*.db
+*.db-*
+backend_api/uploads/
+backend_api/ml_models/disease_data/

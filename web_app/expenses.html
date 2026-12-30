@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracking - AgriOptimize</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-enhanced.css">
+    <link rel="stylesheet" href="styles-premium.css">
+    <link rel="stylesheet" href="styles-page-specific.css">
+</head>
+<body class="expenses-page">
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="icon">🌾</span>
+                <span>AgriOptimize</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="expenses.html" class="nav-link active">💸 Expenses</a>
+                <a href="history.html" class="nav-link">History</a>
+                <span class="nav-link" id="userGreeting" style="display: none;"></span>
+                <a href="#" class="nav-link" id="logoutLink" style="display: none;">Logout</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>💸 Expense Tracking</h1>
+                <p>Track and manage your farming expenses</p>
+                <button class="btn btn-primary" id="addExpenseBtn">+ Add Expense</button>
+            </div>
+
+            <!-- Summary -->
+            <div class="stats-grid" id="expenseSummary" style="margin-bottom: 2rem;">
+                <!-- Summary will be loaded here -->
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-bar">
+                <select id="expenseFieldFilter" class="form-control">
+                    <option value="">All Fields</option>
+                </select>
+                <select id="expenseCategoryFilter" class="form-control">
+                    <option value="">All Categories</option>
+                    <option value="seeds">Seeds</option>
+                    <option value="fertilizer">Fertilizer</option>
+                    <option value="labor">Labor</option>
+                    <option value="equipment">Equipment</option>
+                    <option value="irrigation">Irrigation</option>
+                    <option value="pesticides">Pesticides</option>
+                    <option value="other">Other</option>
+                </select>
+                <button class="btn btn-secondary" onclick="applyExpenseFilters()">Apply</button>
+            </div>
+
+            <!-- Expenses List -->
+            <div id="expensesList" class="expenses-list">
+                <!-- Expenses will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Expense Modal -->
+    <div id="expenseModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeExpenseModal()">&times;</span>
+            <h2>Add Expense</h2>
+            <form id="expenseForm" class="form">
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="expenseCategory" class="form-control" required>
+                        <option value="seeds">Seeds</option>
+                        <option value="fertilizer">Fertilizer</option>
+                        <option value="labor">Labor</option>
+                        <option value="equipment">Equipment</option>
+                        <option value="irrigation">Irrigation</option>
+                        <option value="pesticides">Pesticides</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="expenseDescription" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" id="expenseAmount" class="form-control" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="expenseDate" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Field (Optional)</label>
+                    <select id="expenseFieldId" class="form-control">
+                        <option value="">None</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="expensePaymentMethod" class="form-control">
+                        <option value="cash">Cash</option>
+                        <option value="bank">Bank Transfer</option>
+                        <option value="digital">Digital Payment</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save Expense</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Agricultural Income Optimization System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/expenses.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,60 @@
+{
+    "short_name": "AgriAI",
+    "name": "Agricultural Income AI Decision Support System",
+    "description": "AI-driven platform for crop recommendation, yield prediction, price forecasting, and risk assessment",
+    "icons": [
+        {
+            "src": "favicon.ico",
+            "sizes": "64x64 32x32 24x24 16x16",
+            "type": "image/x-icon"
+        },
+        {
+            "src": "logo192.png",
+            "type": "image/png",
+            "sizes": "192x192"
+        },
+        {
+            "src": "logo512.png",
+            "type": "image/png",
+            "sizes": "512x512"
+        }
+    ],
+    "start_url": ".",
+    "display": "standalone",
+    "theme_color": "#4caf50",
+    "background_color": "#ffffff",
+    "orientation": "portrait-primary",
+    "categories": [
+        "business",
+        "productivity",
+        "education"
+    ],
+    "lang": "en",
+    "dir": "ltr",
+    "shortcuts": [
+        {
+            "name": "Crop Recommendation",
+            "short_name": "Crop Rec",
+            "description": "Get crop recommendations based on soil and weather",
+            "url": "/crop-recommendation",
+            "icons": [
+                {
+                    "src": "icons/crop-96.png",
+                    "sizes": "96x96"
+                }
+            ]
+        },
+        {
+            "name": "Yield Prediction",
+            "short_name": "Yield Pred",
+            "description": "Predict crop yield with AI models",
+            "url": "/yield-prediction",
+            "icons": [
+                {
+                    "src": "icons/yield-96.png",
+                    "sizes": "96x96"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Detection - AgriOptimize</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-enhanced.css">
+    <link rel="stylesheet" href="styles-premium.css">
+    <link rel="stylesheet" href="styles-page-specific.css">
+</head>
+<body class="disease-detection-page">
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="icon">🌾</span>
+                <span>AgriOptimize</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+                <a href="crop-recommendation.html" class="nav-link">Crop Recommendation</a>
+                <a href="yield-predictor.html" class="nav-link">Yield Predictor</a>
+                <a href="price-forecast.html" class="nav-link">Price Forecast</a>
+                <a href="fields.html" class="nav-link">My Fields</a>
+                <a href="disease-detection.html" class="nav-link active">🔬 Disease Detection</a>
+                <a href="history.html" class="nav-link">History</a>
+                <a href="expenses.html" class="nav-link">Expenses</a>
+                <a href="calendar.html" class="nav-link">Calendar</a>
+                <a href="weather.html" class="nav-link">Weather</a>
+                <a href="forum.html" class="nav-link">Forum</a>
+                <span class="nav-link" id="userGreeting" style="display: none; color: var(--primary-color); font-weight: 600;"></span>
+                <a href="#" class="nav-link" id="logoutLink" style="display: none;">Logout</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>🔬 Image-Based Disease Detection</h1>
+                <p>Upload an image of your crop to detect diseases and get treatment recommendations</p>
+            </div>
+
+            <!-- Upload Section -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <h2>Upload Crop Image</h2>
+                <form id="detectionForm">
+                    <div class="form-group">
+                        <label for="cropName">Crop Name *</label>
+                        <select id="cropName" name="cropName" required>
+                            <option value="">Select Crop</option>
+                            <option value="rice">Rice (चावल)</option>
+                            <option value="wheat">Wheat (गेहूं)</option>
+                            <option value="maize">Maize (मक्का)</option>
+                            <option value="cotton">Cotton (कपास)</option>
+                            <option value="tomato">Tomato (टमाटर)</option>
+                            <option value="potato">Potato (आलू)</option>
+                            <option value="chickpea">Chickpea (चना)</option>
+                            <option value="sugarcane">Sugarcane (गन्ना)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fieldSelect">Field (Optional)</label>
+                        <select id="fieldSelect" name="fieldId">
+                            <option value="">Select Field</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imageUpload">Crop Image *</label>
+                        <div class="file-upload-area" id="uploadArea">
+                            <input type="file" id="imageUpload" name="image" accept="image/*" required style="display: none;">
+                            <div class="upload-placeholder">
+                                <div class="upload-icon">📷</div>
+                                <p>Click to upload or drag and drop</p>
+                                <small>Supported formats: JPG, PNG, WEBP (Max 10MB)</small>
+                            </div>
+                            <img id="imagePreview" style="display: none; max-width: 100%; max-height: 400px; margin-top: 1rem; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="detectBtn">
+                        🔬 Detect Disease
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" style="display: none;">
+                <div class="card">
+                    <h2>Detection Results</h2>
+                    <div id="resultsContent"></div>
+                </div>
+            </div>
+
+            <!-- Detection History -->
+            <div class="card" style="margin-top: 2rem;">
+                <h2>Detection History</h2>
+                <div id="historyContent">
+                    <p>Loading detection history...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/disease-detection.js"></script>
+</body>
+</html>
+
+

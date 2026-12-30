@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Export - AgriOptimize</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-enhanced.css">
+    <link rel="stylesheet" href="styles-premium.css">
+    <link rel="stylesheet" href="styles-page-specific.css">
+</head>
+<body class="export-page">
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="icon">🌾</span>
+                <span>AgriOptimize</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="export.html" class="nav-link active">💾 Export Data</a>
+                <span class="nav-link" id="userGreeting" style="display: none;"></span>
+                <a href="#" class="nav-link" id="logoutLink" style="display: none;">Logout</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>💾 Data Export & Import</h1>
+                <p>Export your farming data or import from backup</p>
+            </div>
+
+            <div class="export-import-section">
+                <!-- Export Section -->
+                <div class="export-card">
+                    <h2>📤 Export Data</h2>
+                    <p>Download all your farming data as JSON file for backup or migration</p>
+                    <button class="btn btn-primary" onclick="exportData()">Export All Data</button>
+                    <div id="exportStatus" class="status-message"></div>
+                </div>
+
+                <!-- Import Section -->
+                <div class="import-card">
+                    <h2>📥 Import Data</h2>
+                    <p>Import data from a previously exported JSON file</p>
+                    <input type="file" id="importFile" accept=".json" style="display: none;" onchange="handleFileSelect(event)">
+                    <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">Choose File</button>
+                    <button class="btn btn-primary" onclick="importData()" id="importBtn" disabled>Import Data</button>
+                    <div id="importStatus" class="status-message"></div>
+                </div>
+            </div>
+
+            <!-- Data Preview -->
+            <div id="dataPreview" class="data-preview" style="display: none;">
+                <h3>Data Preview</h3>
+                <pre id="previewContent"></pre>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Agricultural Income Optimization System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/export.js"></script>
+</body>
+</html>
+
